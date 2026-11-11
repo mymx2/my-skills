@@ -10,9 +10,9 @@
 现场,`results/grading-*.json` 才是沉淀结论;路由的事实源是
 `results/lexical-routing.baseline.json`。
 
-`results/skill-up-<date>.json` 按日期累积:它们是 PR 证据与历史审计,门禁只读当前 PR
-引入的文件和 `skill-up-gate.json`,旧文件保留不动、不参与门禁。`<skill>-workspace/`
-与 `evals/runs/` 是本地现场,可随时删除。
+`results/skill-up-<date>.json` 是 PR 证据:门禁只读当前 PR 引入的文件和
+`skill-up-gate.json`,合入后可删除旧结果、只保留最近一次样例——已批准状态在 gate 里,
+被删的文件仍在 git 历史。`<skill>-workspace/` 与 `evals/runs/` 是本地现场,可随时删除。
 
 ## 层总览
 

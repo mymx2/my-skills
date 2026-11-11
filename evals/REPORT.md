@@ -6,8 +6,8 @@
 
 > **修复状态(2026-09-03 核对)**:下文"修复建议"8 项(BLOCKER×1 / STRUCT×5 / INCR×2)已全部在
 > `42c32ff` / `c0040ca` 落地,逐条核对记录见该节开头的状态块。write-baseline 的 2 个 FAIL 属
-> 期望缺陷,`evals/cases/write.json` 期望 1/5 已按 `grading-write-baseline.json` 的 eval_feedback
-> 修订,该次执行重跑待做。行为执行层(真实引擎)另见各技能 `plugins/dyc/skills/<name>/evals/`
+> 期望缺陷,`evals/cases/write.json` 期望 1/5 已按该次 Tier 3 结论的 eval_feedback
+> 修订,该次执行重跑待做(原始结论已按清理策略移出工作树,见 git 历史)。行为执行层(真实引擎)另见各技能 `plugins/dyc/skills/<name>/evals/`
 > (skill-up 格式,cbc 引擎),与本目录的触发路由层互补。
 
 ## 评测范围与方法
@@ -69,13 +69,13 @@ prompt「产品甩过来一堆用户反馈,有报错的、有要功能的、有�
 - 技能 L97 允许"删除但需列理由",期望 1 却要求"无增删";
 - 技能 L181 允许"截断/多版本附一句说明",期望 5 却要求"只回正文"。
 
-agent 删掉"总的来说"段(该段"完成了既定目标"与 87% 未达标事实矛盾)是**正确编辑**,并给了理由;按期望字面从严判 FAIL。**建议修订期望使其与技能规则自洽**(具体改法见 `grading-write-baseline.json` 的 eval_feedback),而非改技能。
+agent 删掉"总的来说"段(该段"完成了既定目标"与 87% 未达标事实矛盾)是**正确编辑**,并给了理由;按期望字面从严判 FAIL。**建议修订期望使其与技能规则自洽**(具体改法见该次 Tier 3 结论的 eval_feedback;原始结论已按清理策略移出工作树,见 git 历史),而非改技能。
 
 ---
 
 ## 技能内 skill-up 行为评测(2026-11-01)
 
-本次复核实跑了改动涉及的行为用例,覆盖 check、read、write、pm、learn、think、ui;逐例结果与引擎信息见 `results/skill-up-2026-11-01.json`。运行使用 cbc 引擎,judge model 为 `openai/kimi-k3-1`,workspace 不入库。UI 的 `build-landing-page` 在 cbc 下 600s 无输出超时,其阈值改动已回退到 0.75;本次 UI 证据为 `design-md-contract`。read 的 `summarize-url` 在无 shell/抓取工具的 cbc 引擎下仍凭记忆编造,已加 no-fetch 硬规则;该例需在有抓取工具的引擎复跑,本次不宣称通过。
+本次复核实跑了改动涉及的行为用例,覆盖 check、read、write、pm、learn、think、ui;逐例结果与引擎信息见当时的 2026-11-01 运行结果(已按清理策略移出工作树,见 git 历史)。运行使用 cbc 引擎,judge model 为 `openai/kimi-k3-1`,workspace 不入库。UI 的 `build-landing-page` 在 cbc 下 600s 无输出超时,其阈值改动已回退到 0.75;本次 UI 证据为 `design-md-contract`。read 的 `summarize-url` 在无 shell/抓取工具的 cbc 引擎下仍凭记忆编造,已加 no-fetch 硬规则;该例需在有抓取工具的引擎复跑,本次不宣称通过。
 
 ## Tier 1 — 弱模型可读性(think / check)
 
@@ -162,4 +162,4 @@ ls evals/fixtures/check/webhook-svc   # git log: baseline commit + dirty 覆盖
 ls evals/runs/<skill>-<variant>/actions.log
 ```
 
-详细判定过程:`evals/results/tier2-routing.md`、`tier1-readability.md`、`grading-*.json`。
+详细判定过程:`evals/results/tier2-routing.md`、`tier1-readability.md`、历史 Tier 3 结论(已按清理策略移出工作树,见 git 历史)。

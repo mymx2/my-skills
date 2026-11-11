@@ -98,12 +98,12 @@
 
 ## 6. 结论与行动项
 
-| #   | 行动                                                                                                                                     | 类型           | 状态       | 依据                                |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------- | ----------------------------------- |
-| 1   | think description cue 列表加 triage/归类 语义("triaging a bundle of mixed requests/feedback")                                            | 改 description | **已完成** | §2 复核后 think rank-1,BLOCKER 关闭 |
-| 2   | write description 收窄 "Use when",或与 check 的 proofread 显式分工                                                                       | 改 description | STRUCT     | §4 write 是词面默认汇 + §3 撞词薄边 |
-| 3   | 9 个纯英文 description 的技能(think/check/hunt/ui/read/learn/health/chrome/repowiki)在 cue 列表补 1-2 个中文场景词,复制 forge 的双语模式 | 改 description | INCR(加固) | §4 中文 prompt 词面全 0 退化        |
-| 4   | 三对边界(ui/hunt、think/learn、check/write)的 route-to 提示已生效,不动                                                                   | 不动           | —          | §3 薄边全部 PASS                    |
-| 5   | pm 的 8 positive + 6 negative 已纳入 §A 语义判定;技能内 skill-up 行为结果已入库                                                          | 已完成         | —          | `results/skill-up-2026-11-01.json`  |
+| #   | 行动                                                                                                                                     | 类型           | 状态       | 依据                                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------- | --------------------------------------- |
+| 1   | think description cue 列表加 triage/归类 语义("triaging a bundle of mixed requests/feedback")                                            | 改 description | **已完成** | §2 复核后 think rank-1,BLOCKER 关闭     |
+| 2   | write description 收窄 "Use when",或与 check 的 proofread 显式分工                                                                       | 改 description | STRUCT     | §4 write 是词面默认汇 + §3 撞词薄边     |
+| 3   | 9 个纯英文 description 的技能(think/check/hunt/ui/read/learn/health/chrome/repowiki)在 cue 列表补 1-2 个中文场景词,复制 forge 的双语模式 | 改 description | INCR(加固) | §4 中文 prompt 词面全 0 退化            |
+| 4   | 三对边界(ui/hunt、think/learn、check/write)的 route-to 提示已生效,不动                                                                   | 不动           | —          | §3 薄边全部 PASS                        |
+| 5   | pm 的 8 positive + 6 negative 已纳入 §A 语义判定;技能内 skill-up 行为结果已复核                                                          | 已完成         | —          | 2026-11-01 运行结果(已清理,见 git 历史) |
 
-词面路由明细数据:`evals/results/lexical-routing.json`(140 条,含 top-3 得分)。
+词面路由明细数据:运行 `python evals/lexical_router.py` 生成 `evals/results/lexical-routing.json`(140 条,含 top-3 得分;该文件是运行产物,不入库)。
