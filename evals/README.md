@@ -1,12 +1,18 @@
-# evals/ — 三层行为评测设施
+# evals/ — 四层行为评测设施
 
 评测对象:`plugins/dyc/skills/` 下 12 个技能。全部产物在本目录,不改技能本体。
 报告入口:`REPORT.md`。本文件说明每层怎么跑、fixture 怎么重建、结果怎么读、多少算过。
 
-入库范围:`cases/`、`fixtures/`、`results/`、`tests/`、各 `.py`、`REPORT.md`、本文件入库;
-`runs/`(Tier 3 运行现场)与 `__pycache__/` 不入库(见根 `.gitignore`)——`runs/` 由
-`run_tier3.py prepare` 从 `fixtures/` 一键重建,产物是过程性现场,`results/grading-*.json`
-才是沉淀结论。
+入库范围:`cases/`、`fixtures/`、`results/`(运行产物除外,见下)、`tests/`、各 `.py`、
+`REPORT.md`、本文件入库;`runs/`(Tier 3 运行现场)、`__pycache__/` 与
+`results/lexical-routing.json`(每次 `lexical_router.py` 重写的当前结果)不入库(见根
+`.gitignore`)——`runs/` 由 `run_tier3.py prepare` 从 `fixtures/` 一键重建,产物是过程性
+现场,`results/grading-*.json` 才是沉淀结论;路由的事实源是
+`results/lexical-routing.baseline.json`。
+
+`results/skill-up-<date>.json` 按日期累积:它们是 PR 证据与历史审计,门禁只读当前 PR
+引入的文件和 `skill-up-gate.json`,旧文件保留不动、不参与门禁。`<skill>-workspace/`
+与 `evals/runs/` 是本地现场,可随时删除。
 
 ## 层总览
 
@@ -32,6 +38,30 @@
 同类 transport 问题:响应或判词含单引号时,本地引擎命令可能报
 `unexpected EOF while looking for matching '''`;这是 ERROR(不是判据失败),
 重跑或换 `--engine` 即可。
+
+### judge 形态:说 vs 做
+
+case 的 `judge.type` 支持 `rule_based`、`agent_judge`、`script`;另有
+`expect.files_exist` / `expect.file_contains` 做声明式文件断言。按证据强度选择:
+
+1. 产物可落地(文件、退出码、测试结果)→ `expect` 或 `judge: script`。断言直接来自
+   工作区,模型"说修好了"不算数。
+2. 产物是纯文本且无法机器验证(PRD 结构、研究综述质量)→ `agent_judge`。
+3. 只要求回答里出现特定锚点 → `rule_based`。
+
+`judge: script` 的契约(实测 skill-up 0.10.0):
+
+- `script_path` 相对技能根目录;执行时脚本被复制到临时目录,**不能靠 `$(dirname $0)`
+  回仓库找依赖**,断言逻辑必须自包含。
+- cwd 是 Agent 的工作区,可直接读文件、跑测试。
+- 环境变量:`EVAL_FINAL_MESSAGE`(最终回复)、`EVAL_TRANSCRIPT_PATH`(轨迹)。
+- 退出码 0 = PASS,非 0 = FAIL;stderr 作为 evidence 记录。
+- 脚本本身要有自测(见 `scripts/tests/product-eval-scripts.test.ts`):buggy / fixed /
+  作弊三态各断言一次,防止 judge 写错后永远 PASS。
+
+`judge_model` 是环境相关值(当前锁定 `openai/kimi-k3-1`)。换环境时先确认该模型可用;
+不可用时用 `skill-up` 的模型覆盖选项运行,并在 `skill-up-gate.json` 中独立重锁(按门禁规则,
+重锁不能与技能本体改动同 PR)。
 
 ## skill-up 行为基线门禁(CI PR 级)
 
@@ -124,6 +154,19 @@ dirty 覆盖对应文件(不 commit),得到"base commit + dirty 工作区"的现
 
 人工审查,无脚本。视角是"不看示例、不做推理链、逐句照做的弱模型",按 BLOCKER / STRUCT / INCR
 三级记录在 `results/tier1-readability.md`。改 think/check 正文措辞后应重审对应行号。
+
+## 失败回流:真实翻车 → 入库 case
+
+技能在真实使用中出错时,按失败类型沉淀,不要只改 prompt 期待下次不犯:
+
+| 失败类型         | 落点                         | 写法                                                       |
+| ---------------- | ---------------------------- | ---------------------------------------------------------- |
+| 选错技能         | `cases/<skill>.json`(Tier 2) | 原 prompt 进 positive;相邻技能会误接的 prompt 进 negative  |
+| 执行错但有产物   | 技能内 `evals/cases/`        | `expect` 或 `judge: script`,断言文件/退出码,不锚定回答措辞 |
+| 执行错且只有文本 | 技能内 `evals/cases/`        | `agent_judge`,判据写成可观察的"必须出现/必须不出现"        |
+
+新增 case 后跑 1-4 次,把 PASS 键写进 `results/skill-up-<date>.json` 并登记
+`skill-up-gate.json`。失败先修技能或判据;`excluded` 只用于确有原因的暂不覆盖,不是遮羞布。
 
 ## 结果怎么读
 

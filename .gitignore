@@ -51,6 +51,8 @@ evals/fixtures/check/webhook-svc/.git/
 !evals/fixtures/check/webhook-svc/debug.log
 # Tier 3 运行现场:由 run_tier3.py prepare 从 fixtures/ 重建,产物不入库
 evals/runs/
+# 词面路由的当前结果:每次 lexical_router.py 重写;事实源是 lexical-routing.baseline.json
+evals/results/lexical-routing.json
 # skill-up 运行产物（实测 v0.10.0 生成于 plugins/<p>/skills/<s>-workspace/）
 plugins/*/skills/*-workspace/
 plugins/*/skills/*/*-workspace/
