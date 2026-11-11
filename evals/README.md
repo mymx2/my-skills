@@ -26,6 +26,31 @@
 技能内 evals 再验证"干对事"。技能内 evals 的案例入库,运行产物(`<skill>-workspace/`)
 不入库(见根 `.gitignore`);变更用例的运行摘要沉淀在 `results/skill-up-<date>.json`。
 
+跑 agent_judge 用例时不要传 `--output-dir`:skill-up 0.10.0 在 Windows 上会把 judge
+上下文路径判成越界,报 `judge context material path escapes context dir:
+"final_message.txt"`;用默认 workspace 的 `--iteration N` 即可(rule_based 用例不受影响)。
+同类 transport 问题:响应或判词含单引号时,本地引擎命令可能报
+`unexpected EOF while looking for matching '''`;这是 ERROR(不是判据失败),
+重跑或换 `--engine` 即可。
+
+## skill-up 行为基线门禁(CI PR 级)
+
+`results/skill-up-gate.json` 是入库的批准覆盖状态(cases + excluded + 锁定的
+engine/judge_model)。`python evals/check_skill_up.py --base origin/main` 在 PR 上跑:
+
+- **强制证据**:改了带 `evals/eval.yaml` 技能的行为面(SKILL.md/references/scripts),
+  PR 必须附带覆盖该技能的 `skill-up-*.json`(cases 或带非空 reason 的 excluded
+  显式豁免),否则红;同 PR 删 eval.yaml 不能脱离证据门(集合取 merge-base 并集)。
+- **防自比机械化**:新结果对 merge-base 上的旧 gate 对比(`git show`),基线与结果
+  同 commit 更新也不能拿当前和当前自比。
+- **口径**:PASS→FAIL 即红;pass_rate 下降只警告(引擎非确定性);
+  engine/judge 漂移即红;空 cases 的纯反馈文件不参与对比。
+- **gate 更新**:删 case 必须在 excluded 带原因;非 PASS 不得入 gate;留任 case
+  的 pass_rate 暗降警告;engine/judge 重锁必须是独立 PR(不夹带技能本体或新结果
+  文件改动)。结构校验对首次落地也生效。
+- **启用即覆盖**:eval.yaml 启用的 case 必须出现在 gate 的 cases 或 excluded 里,
+  缺一即红(含首次落地);引用不存在的 case 文件同样判红,防“启用但永远不跑”。
+
 ## 各层跑法
 
 ### Tier 0 — 触发面 Jaccard
@@ -128,6 +153,9 @@ CI 门禁(`.github/workflows/plugin-gate.yml`)用单步 `vp run test`,它内部�
 - `evals 词面路由不退化`:重跑 `lexical_router.py`,用 `compare_routing.py` 与入库的
   `results/lexical-routing.baseline.json` 逐条对比,任何总数下降或逐条丢失即红;
 - Tier 0 的 `check-trigger-jaccard.py`。
+
+PR 上另有两步(需 checkout fetch-depth: 0):`check_skill_up.py`(行为基线,见上节)
+与仓库根 `scripts/check-net-growth.ts`(净增预算,warn-only 不拦截)。
 
 **生效前提**:`evals/` 已入库,且 `results/lexical-routing.baseline.json` 要随基线更新一起提交。
 `compare_routing.py` 是"当前结果 vs 入库基线"的 diff,基线文件不在仓库里这一步就没有对比对象。

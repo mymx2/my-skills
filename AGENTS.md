@@ -10,7 +10,7 @@ AI Agent 插件与技能的策划目录，遵循 Agent Plugins Spec v1.0.0，支
 | `vp run lint`                                         | Lint 全部：`vp lint`（TS）+ `ruff check scripts/ plugins/ evals/`（Python）  |
 | `vp run fmt`                                          | 格式化全部：`vp fmt`（TS）+ `ruff format scripts/ plugins/ evals/`（Python） |
 | `vp run test`                                         | 一键门禁：vitest + evals 单测 + Jaccard + 词面路由不退化（见下）             |
-| `vp check`                                            | TypeScript 类型检查 + lint（CI 中 `vp check` 覆盖了 lint + type）            |
+| `vp check`                                            | TypeScript 类型检查 + lint + 格式检查（CI 中 `vp check` 覆盖三者）           |
 | `vp run validate:schema`                              | 校验所有插件的 JSON Schema（ajv）                                            |
 | `vp run init`                                         | 版本填充：package.json → 插件/厂商 manifest + marketplace（末尾自动 fmt）    |
 | `vp run validate:version`                             | 校验全链路版本与 package.json 一致（漂移时退出 1）                           |
@@ -18,9 +18,8 @@ AI Agent 插件与技能的策划目录，遵循 Agent Plugins Spec v1.0.0，支
 | `python scripts/validate_repo.py .`                   | Agent Plugins Spec v1.0.0 仓库结构验证（全量）                               |
 | `python scripts/validate_repo.py . -p <name>`         | 验证指定插件结构                                                             |
 | `vp run up`                                           | 依赖更新检查（taze -r -w -i）                                                |
-| `python scripts/check-trigger-jaccard.py`             | 12 个技能 `when_to_use` 两两 Jaccard（≥0.5 退出 1）                          |
-| `python -m pytest evals/tests/ -q`                    | evals 设施单测（临时目录，不碰真实 `evals/runs/`）                           |
-| `python evals/lexical_router.py`                      | Tier 2 词面路由，重写 `evals/results/lexical-routing.json`                   |
+| `node scripts/check-duplication.ts --report`          | 技能内重复对盘点；`--update-baseline` 审查后登记（门禁本体在 vitest）        |
+| `python evals/check_skill_up.py --base origin/main`   | PR 行为基线门禁：changed-skills 证据 + 对 merge-base 旧 gate 防自比          |
 
 注意：`vp lint` 是 Vite+ 内置（仅 TS），`vp run lint` 才是完整流程（TS + Python）。`vp fmt` 同理。
 
@@ -40,7 +39,7 @@ plugins/<name>/
   skills/<skill>/SKILL.md  # 技能定义（frontmatter: name + description，description 带 "Use when..."）
 ```
 
-插件内的 `references/`、`scripts/`、`rules/` 目录均为可选；技能不内嵌 `agents/`（见 Gotchas）。
+插件内的 `references/`、`scripts/`、`rules/`、`assets/` 目录均为可选；技能不内嵌 `agents/`（见 Gotchas）。
 
 ### 仓库级基础设施
 
@@ -105,6 +104,9 @@ plugins/<name>/
 - `validate-schemas.test.ts`：JSON Schema 校验（含项目级 marketplace.json）
 - `skill-frontmatter.test.ts`：技能 frontmatter 校验
 - `checks-content.test.ts`、`markdown-fragments.test.ts`、`validate-skill.test.ts`
+- `design-audits.test.ts`：DESIGN.md 结构审计与设计债扫描（Python stdlib spawn）
+- `ui-explorer.test.ts`：vendored oil-ui style explorer unittest 套件
+- `check-orphaned-references.test.ts`、`check-duplication.test.ts`：孤儿 reference 与技能内重复对的真实树门禁；`check-net-growth.test.ts`：净增预算（临时 git 仓库）
 
 ## Git Hooks & CI
 
@@ -128,10 +130,12 @@ plugins/<name>/
 
 1. `setup-vp` action 安装 vp + Node + 依赖
 2. `setup-python` + `pip install ruff`
-3. `vp check`（TS lint + type check）
+3. `vp check`（TS lint + type + fmt）
 4. `vp run validate:version`（全链路版本与 package.json 一致，漂移即红）
 5. `ruff check scripts/ plugins/ evals/ && ruff format --check scripts/ plugins/ evals/`（Python）
 6. `vp run test`（vitest + evals 单测 + Jaccard + 词面路由对比；含 validate_repo.py + schema 校验）
+7. PR-only：`check_skill_up.py --base origin/main`（行为基线门禁，见 evals 维护）
+8. PR-only：`check-net-growth.ts --base origin/main`（净增预算，warn-only 不拦截；checkout 已设 fetch-depth: 0）
 
 ## Environment
 
@@ -163,13 +167,14 @@ plugins/<name>/
 技能文档的可靠性靠以下规则维持；新增或修改 reference 时逐条过：
 
 - **加规则先过删除测试**：往本文件或任何 skill 加规则前，先问"删掉它 agent 会犯错吗"；不会就不写。流程礼节、可推知的默认值、风格偏好都不是规则，规则只写防错。
-- **蒸馏净增约束**：每次新增技能能力或 reference，必须同时给出等量的删减、合并或去重（同主题合并、重复规则删副本、失效指针清理）。确实无法删时，在交付说明里写明原因与下一次可回收的位置；只加不减不算一次完成。
+- **蒸馏净增约束**：每次新增技能能力或 reference，必须同时给出等量的删减、合并或去重（同主题合并、重复规则删副本、失效指针清理）。确实无法删时，在交付说明里写明原因与下一次可回收的位置；只加不减不算一次完成。PR 级由 `check-net-growth.ts` warn-only 观察（修改与搬家新增≤删除，新文件豁免，`Net-Growth-Exception:` trailer 整单豁免）。
 - **MCP 凭据策略是有意例外**：便携 `mcp.json` 保留 `Bearer ${VAR}` headers 以降低用户配置成本，虽与 Agent Plugins Spec 的 headers 占位符规则冲突；不要把它当 bug 改回无 headers，改动时同步验证 Codex `bearer_token_env_var` 与四厂商文档。
 - **一级深度**：`SKILL.md` 可以指向 `references/`，reference 不再指向另一个 reference；跨文件提及一律按名（`xxx` reference），不写 `references/xxx.md` 路径。跨 skill 提及同样按名（如 check skill 的 xxx reference），跨 skill 路径在安装副本里是死链。
-- **同主题双副本必须登记**：两份文件覆盖同一主题时，要么逐条同步并在文件头注明与谁同步，要么有意分化并在文件头注明正本。副本不可互相引用（路径引用过不了 isolation 门，按名提及）。
+- **同主题双副本必须登记**：技能内 reference 之间的重复对由 `check-duplication.ts` 门禁登记（`scripts/baselines/skill-duplication.json` 即登记簿，新增即红，改动句子脱离登记强制重审）；跨技能副本仍在文件头注明同步关系或正本。副本不可互相引用（路径引用过不了 isolation 门，按名提及）。
 - **命令与阈值对照实现**：文档写命令必须实测可跑；写阈值必须对照 scripts 源码（校验器阈值以 `checks-content.ts` 为准）；引用外部 CLI 的行为以该 CLI 当前版本的 `--help` 或源码为准。行数、版本号、模型 ID 这类易腐精确值宁删不留。
 - **脚本与 section 名对账**：文档引用的脚本名、子命令、输出 section 标题必须与脚本实际输出一致（grep 实证，注意连字符）。
 - **vendored 快照标 sync**：从上游复制的生成物（如 design-md-format-spec.md）在文件头注明本仓库内可执行的 sync 命令与最近同步版本。
+- **外部改编来源写在文件内**：从外部包改编的文案/脚本在文件头或 footer 记录来源与修改范围；无 LICENSE 的包按项目所有者口径不做许可阻断。不建集中 NOTICE 文件。
 - **变更后跑门禁**：改任何 skill 内容后跑 `vpx tsx plugins/dyc/skills/forge/scripts/validate-skill.ts <skill 目录>`、`python scripts/validate_repo.py .`、`vp test`。
 - **同类异常第二次出现**：固化为校验器或 lint 规则，不靠 prompt 修补。
 
@@ -182,6 +187,8 @@ plugins/<name>/
 - **词面路由合理变化时更新基线**：把新的 `lexical-routing.json` 复制为 `lexical-routing.baseline.json` 一并提交。
 - **evals 脚本自身改动后必跑** `python -m pytest evals/tests/ -q`；测试只用临时目录，不得在测试里碰真实 `evals/runs/`（上一轮 `actions.log` 被 `--rebuild` 清掉的事故即源于此）。
 - **evals/ 需入库**：CI 的"词面路由不退化"是"当前结果 vs 入库基线"的 diff，`evals/` 不进仓库则该门禁无对比对象。
+- **改技能行为面（SKILL.md/references/scripts）后**：PR 必须带覆盖该技能的 `skill-up-*.json` 结果（cases 或 excluded 显式豁免）；CI 用 `check_skill_up.py` 对 merge-base 的旧 `skill-up-gate.json` 防自比。PASS→FAIL 即红，pass_rate 降但仍 PASS 只警告；engine/judge 重锁须独立 PR。
+- **启用即覆盖**：`evals/eval.yaml` 启用的 case 必须出现在 gate 的 `cases` 或 `excluded` 里，`check_skill_up.py` 对缺失判红（含首次落地），防“写了 case 永远不跑”的假覆盖。
 
 ## Workflow
 

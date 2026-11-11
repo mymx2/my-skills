@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: ✈ Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # PR-only 门禁需要 merge-base 与 base 分支旧 gate 文件，浅克隆拿不到
+          fetch-depth: 0
 
       - name: 📦 Setup Vite+ (installs vp, Node, and dependencies)
         uses: voidzero-dev/setup-vp@2dec1e33f4ab2c6d5bce1b0c4607961bb1a3f7a1 # v1
@@ -50,3 +53,11 @@ jobs:
 
       - name: 🛡 Tests + repo validation + evals gates
         run: vp run test
+
+      - name: Skill-up behavior gate (PR only)
+        if: github.event_name == 'pull_request'
+        run: python evals/check_skill_up.py --base origin/main
+
+      - name: Net-growth budget (PR only, warn-only)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-net-growth.ts --base origin/main
