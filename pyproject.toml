@@ -1,6 +1,9 @@
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+# Honor the format exclude list even when files are passed explicitly, so a
+# stray `ruff format <vendored file>` cannot rewrite the upstream snapshot.
+force-exclude = true
 
 [tool.ruff.lint]
 select = [
@@ -22,4 +25,15 @@ ignore = [
   "E741", # ambiguous variable name
   "F841", # unused variable
   "F821", # undefined name (some use runtime-only references)
+]
+
+# Vendored from oil-ui v0.33.2: keep upstream byte fidelity, behavior covered
+# by the unittest suite spawned from scripts/tests/ui-explorer.test.ts.
+"plugins/dyc/skills/ui/scripts/build_explorer.py" = ["I001", "UP036"]
+"plugins/dyc/skills/ui/scripts/test_build_explorer.py" = ["I001", "E731"]
+
+[tool.ruff.format]
+exclude = [
+  "plugins/dyc/skills/ui/scripts/build_explorer.py",
+  "plugins/dyc/skills/ui/scripts/test_build_explorer.py",
 ]

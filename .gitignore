@@ -19,6 +19,8 @@ cypress/downloads
 ### Temp ###
 *.log
 *.cache
+# 宿主 CLI 插件安装运行时写入的机器本地缓存（installedPath/manifestMtime 按机器漂移）
+.plugins-cache.json
 *.diff
 *.patch
 *.tmp

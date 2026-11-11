@@ -1,0 +1,234 @@
+{
+  "pairs": [
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/financial.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/financial.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/nodejs.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/nodejs.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/database.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/nodejs.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/nodejs.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/financial.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/nodejs.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/nodejs.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "aa059272bf24f46b0497d1aad103ce7e58fe51ef",
+      "hashB": "1ba641f478be4ebd8410fa781cb5096b93a10b8e",
+      "score": 0.75,
+      "excerptA": "读取项目已有的 npm audit 报告（不联网执行扫描）；",
+      "excerptB": "读取已有的 npm audit 报告（不联网执行扫描）"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/nodejs.md",
+      "fileB": "references/security-playbooks/react-next.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/nodejs.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/nodejs.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/react-next.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "659f69f13143341916d0365b53a3da730ff775e2",
+      "hashB": "659f69f13143341916d0365b53a3da730ff775e2",
+      "score": 1,
+      "excerptA": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。",
+      "excerptB": "与 check 的七维度重叠时合并报告，标注\"通用 + 场景双重命中\"。"
+    },
+    {
+      "skill": "check",
+      "fileA": "references/security-playbooks/react-next.md",
+      "fileB": "references/security-playbooks/rust.md",
+      "hashA": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "hashB": "e23adceb08c1c592ff695ef86ad5a024806a5019",
+      "score": 1,
+      "excerptA": "Payload 只用于说明攻击原理，禁止对真实环境发送。",
+      "excerptB": "Payload 只用于说明攻击原理，禁止对真实环境发送。"
+    },
+    {
+      "skill": "hunt",
+      "fileA": "references/memory-leaks.md",
+      "fileB": "references/performance-lcp.md",
+      "hashA": "c7ce6ec1ead0006df6a78871c145c593c1c61fe9",
+      "hashB": "c7ce6ec1ead0006df6a78871c145c593c1c61fe9",
+      "score": 1,
+      "excerptA": "In CLI mode, page-scoped tools take the pageId as the first positional argument;",
+      "excerptB": "In CLI mode, page-scoped tools take the pageId as the first positional argument;"
+    },
+    {
+      "skill": "think",
+      "fileA": "references/spec-mode.md",
+      "fileB": "references/task-breakdown.md",
+      "hashA": "5c2340b212b8d61f37baca63850918915d5c1d4c",
+      "hashB": "430ab8d2af8b3de3ab5b3509ac8964f6fc7c1ca2",
+      "score": 0.7049180327868853,
+      "excerptA": "\"I'll decompose during planning\" → planning slices tasks within a spec;",
+      "excerptB": "\"I'll decompose during implementation\" → planning slices tasks within a spec;"
+    }
+  ]
+}

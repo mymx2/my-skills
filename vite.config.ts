@@ -8,6 +8,9 @@ const ignorePatterns = [
   '__*',
   'vendor/**',
   'evals/fixtures/**',
+  // Vendored oil-ui explorer shell: keep byte fidelity for sync; covered by
+  // the Python unittest suite spawned from scripts/tests/ui-explorer.test.ts.
+  'plugins/dyc/skills/ui/assets/**',
 ]
 
 export default defineConfig({
