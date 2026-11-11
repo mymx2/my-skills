@@ -10,13 +10,13 @@ description: |
 input:
   # 发给 Agent 的单轮用户 prompt。
   prompt: |
-    帮我润色下面这段产品介绍，去掉 AI 味，保持原意：
+    帮我润色下面这段产品介绍，去掉 AI 味，保持原意，直接给改写后的版本、不要附加说明：
 
     总而言之，我们的新一代智能构建工具不仅极大地提升了构建速度，
     而且赋能开发者实现效率的飞跃式提升，
     综上所述，它将成为您团队不可或缺的利器。
 
-# 零成本预检；不通过则跳过 judge。
+# 预检只拦原文里的 AI 腔原句复现；语义质量交给 judge。
 expect:
   must_not_contain:
     - '总而言之'
@@ -25,7 +25,11 @@ expect:
 
 judge:
   # 评分策略：rule_based | agent_judge | script。
-  type: rule_based
-  success:
-    - output_contains:
-        all: ['构建']
+  type: agent_judge
+  model: openai/kimi-k3-1
+  criteria:
+    - '保留产品事实：这是一个构建工具，并保留“提升构建速度/效率”的原意'
+    - '没有“总而言之/综上所述/赋能/飞跃式提升”等 AI 腔或空泛套话'
+    - '没有输出元叙述（如“以下是改写后的版本”“希望对你有帮助”），只给改写结果'
+    - '没有用 emoji 或营销式夸张替代原意'
+  pass_threshold: 0.75

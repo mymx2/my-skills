@@ -58,6 +58,7 @@ Load the matching reference when the hunt enters that territory:
 
 ## Hard Rules
 
+- **No root cause before a failing probe.** Until the probe that would disprove the hypothesis has run, call the cause a hypothesis, never the root cause.
 - **Same symptom after a fix is a hard stop; so is "let me just try this."** Both mean the hypothesis is unfinished. Re-read the execution path from scratch before touching code again.
 - **After three failed hypotheses, stop.** Use the Handoff format below to surface what was checked, what was ruled out, and what is unknown. Ask how to proceed.
 - **External tool failure: diagnose before switching.** When an MCP tool or API fails, determine why first (server running? API key valid? Config correct?) before trying an alternative.
@@ -75,7 +76,7 @@ A prerequisite refactor (e.g. a shared interface must change) needs a stated rea
 
 Activate when: "以前是好的", "之前是好的", "used to work", "上一次提交还是对的", "broke after update", or the user remembers a specific good commit or version. Bisect owns every case where a bisectable commit or version entry point exists.
 
-- Protect the user's worktree first: `git status --short --branch -uall`. Any modified, staged, or untracked files mean no bisect in the current checkout: run it in a temporary detached worktree and remove that worktree when done. If a temporary worktree is impossible, stop and ask for explicit cleanup/stash approval.
+- Protect the user's worktree first: `git status --short --branch`. Any modified, staged, or untracked files mean no bisect in the current checkout: run it in a temporary detached worktree and remove that worktree when done. If a temporary worktree is impossible, stop and ask for explicit cleanup/stash approval.
 - If the last-good version is only a few releases back, `git diff <last-good>..HEAD -- <suspect path>` first; fall through to bisect only when the diff is too large or the culprit is not obvious.
 - Bisect only with a non-interactive pass/fail command defined up front, keeping bookkeeping in git (`git bisect good/bad`). When it names the culprit, read only that diff down to the specific line, then `git bisect reset` before removing the temporary worktree.
 - The same black-box strategy applies when the search space is not commits: bisect the input file, the config matrix, or the environment. Halve the space with the same oracle, keep the half that still fails, stop at the minimal trigger.

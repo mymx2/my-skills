@@ -51,12 +51,12 @@ If unsure, suggest Quick Reference.
 
 `references/research-techniques.md` has one section per row below; load the file when any row applies (each row lists the observable task shape and the section it activates). The anti-patterns gate always applies at Phase 6; its checklist lives in the research-techniques reference (Research Anti-Patterns), so load that section before the gate even when no other row matched.
 
-| Task shape (user-observable)                                                    | File + section                                                    |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Question still fuzzy, landscape unknown, need angles to explore                 | `references/research-techniques.md` — Divergence Tools            |
-| Sources conflict or vary in reliability, material piling up                     | `references/research-techniques.md` — Convergence Tools           |
-| Comparing external technical entities: libraries, tools, vendors, or approaches | `references/research-techniques.md` — Comparing External Entities |
-| Phase 6 gate (always applies, checklist inlined in Phase 6)                     | `references/research-techniques.md` — Research Anti-Patterns      |
+| Task shape (user-observable)                                                           | File + section                                                    |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Question still fuzzy, landscape unknown, need angles to explore                        | `references/research-techniques.md` — Divergence Tools            |
+| Sources conflict or vary in reliability, material piling up                            | `references/research-techniques.md` — Convergence Tools           |
+| Comparing external technical entities: libraries, tools, vendors, or approaches        | `references/research-techniques.md` — Comparing External Entities |
+| Phase 6 gate (always applies; load the Research Anti-Patterns section before the gate) | `references/research-techniques.md` — Research Anti-Patterns      |
 
 ## Canonical Article Mode
 

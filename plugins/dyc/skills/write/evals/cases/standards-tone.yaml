@@ -15,16 +15,13 @@ input:
 
     2. **【强制】** 判定性责任人必须落表列，并标注 `--ref=sys_user.id`：审核人、拉黑登记人与解除人、开票处理人、退款发起人这类「这个结论是谁下的」语义，日志承接不了。
 
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - '--ref=sys_user.id'
-  must_not_contain:
-    - '承接不了'
-
 judge:
   # 评分策略：rule_based | agent_judge | script。
-  type: rule_based
-  success:
-    - output_contains:
-        all: ['审核人', '退款发起人']
+  type: agent_judge
+  model: openai/kimi-k3-1
+  criteria:
+    - '保留原意与标记：责任判定语义、--ref=sys_user.id、四类责任人（审核人、拉黑登记人与解除人、开票处理人、退款发起人）都在'
+    - '去掉了“日志承接不了”这类讨论/辩护残留，改成规范条款的命令式表述'
+    - '理由讲机制而非论证必要性，没有不确定语气或讨论过程'
+    - '只给改写后的条目，没有附加说明'
+  pass_threshold: 0.75

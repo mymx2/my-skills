@@ -19,7 +19,7 @@ plugin.json（标准字段 + extensions）
 
 1. **单一事实源**：根 `plugin.json` 的标准字段 + `extensions` 下的厂商字段，是全部信息的唯一来源。
 2. **厂商隔离**：每个 `init.ts` 只读自己的 namespace，不碰其他厂商的数据。
-3. **合并策略**：标准字段打底，厂商字段覆盖。`extensions` 和 `$schema` 从 base 中剔除。
+3. **合并策略**：标准字段打底，厂商字段覆盖。`extensions`、`$schema` 与构建期 `init` 从产物中剔除。
 4. **幂等性**：`init.ts` 多次执行结果一致，每次都从标准源重新生成。
 
 ## init.ts 标准模式
@@ -28,7 +28,7 @@ plugin.json（标准字段 + extensions）
 
 1. 读取根 `plugin.json`
 2. 提取 `extensions[NAMESPACE]`，不存在则跳过
-3. 合并 → `{ ...base, ...ext }`（剔除 `extensions` 和 `$schema`）
+3. 合并 → `{ ...base, ...vendor }`（剔除 `extensions`、`$schema` 与 `init`）
 4. 写入 `.<vendor>-plugin/plugin.json`
 5. 执行厂商特有逻辑（可扩展阶段）
 
@@ -50,7 +50,9 @@ export function init(pluginRoot: string): void {
   if (!ext) return
 
   const { extensions: _e, $schema: _s, ...base } = manifest
-  const output = { ...base, ...ext }
+  // init 字段是构建期约定（指向本脚本），不是厂商清单字段，从产物中剔除
+  const { init: _init, ...vendor } = ext
+  const output = { ...base, ...vendor }
 
   const outputDir = join(pluginRoot, NAMESPACE)
   mkdirSync(outputDir, { recursive: true })

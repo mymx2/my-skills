@@ -20,7 +20,7 @@ This file is the single source for rule wording and rationale. The check skill's
 2. Draft the five-section plan (overview, goal, audiences, documentation plan, open questions) before writing prose.
 3. Write applying Voice & tone and Structure rules as you go.
 4. Finish with a typography and source-formatting pass (quotes, ellipsis, units, wrapping).
-5. If an LLM drafted any part, follow the AI workflow section: disclose, and do a final human review.
+5. If an LLM drafted any part, follow the AI-assisted drafting rules: disclose, and do a final human review.
 
 ## Planning
 
@@ -92,7 +92,6 @@ For documentation pages:
 
 - **Language tag on every code block.** Syntax highlighting depends on it.
 - **TypeScript first.** Default for new code unless the surface is genuinely language-agnostic.
-- **`<Steps/>` for multi-step flows in Vercel docs.** Wrap consecutive code blocks so the reader sees the structure visually; other projects use their own step component.
 - **Highlight load-bearing lines.** ` ```typescript {8-12,23-37} `.
 - **80 columns per line, 25 lines per snippet.** Split longer blocks with prose.
 - **Omit defaults.** Don't repeat variable definitions; use a shared variable.
@@ -118,7 +117,7 @@ For documentation pages:
 - **Curly quotes** (`"` `"` and `'` `'`), not straight (`"` or `'`).
 - **Ellipsis character** (`…`), not three dots (`...`).
 - **Loading states end with `…`.** `Loading…`, `Saving…`, `Generating…`.
-- **Non-breaking spaces for glued terms.** `10&nbsp;MB`, `⌘&nbsp;K`, brand names like `Vercel&nbsp;SDK`.
+- **Non-breaking spaces for glued terms.** `10&nbsp;MB`, `⌘&nbsp;K`, product names like `Acme&nbsp;SDK`.
 - **`&` over `and`** only where space-constrained (nav labels, buttons).
 
 ## Source formatting
@@ -130,8 +129,7 @@ For documentation pages:
 ## Links
 
 - **Anchor text names the destination.** Never bare URLs or `here`/`link`.
-- **Dashboard deep links use the standard format** (Vercel-specific): `https://vercel.com/d?to=%2F%5Bteam%5D%2F~%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys`.
-- **Link to canonical product docs where relevant** (Vercel-specific): `https://vercel.com/docs/vercel-sandbox`, `https://vercel.com/docs/ai-gateway`; AI Gateway model catalog: `https://vercel.com/ai-gateway/models`.
+- **Link to canonical product docs where relevant.**
 
 ## Emphasis
 
@@ -145,17 +143,11 @@ For documentation pages:
 - **Never assume the reader knows the pricing model** or whether their workload counts as one invocation or several.
 - **Clarity and transparency above all else.** This is the one place to over-explain.
 
-## AI workflow
+## AI-assisted drafting
 
-- **You are accountable for the content you produce, however it is created.** A page drafted by an LLM is your page once you ship it.
-- **You are the final arbiter.** The model proposes; you dispose.
-- **Hold technical accuracy to a high standard.** Docs are also consumed by LLMs. Wrong docs train wrong models.
-- **Use only enterprise models that do not train on your data.** Especially when documenting unreleased products.
-- **Disclose AI use in the PR.** The model used, the prompts if useful. The team learns which workflows actually work.
-- **Plan first by hand.** The plan is the spec the model works against.
-- **Use plan-mode in your editor** (Cursor, Claude, or similar). See the model's plan before it starts writing.
-- **Test the page with a prompt.** "Given this plan's goal, can the model complete the task using only this page?" The model becomes your first reader.
-- **Final human review, always.**
+- Disclose AI use in the PR (model and prompts when useful).
+- Plan by hand first; the plan is the spec the model works against.
+- The author is accountable for the shipped text; run a final human review.
 
 ## Review
 

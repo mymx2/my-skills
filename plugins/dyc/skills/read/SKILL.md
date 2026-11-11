@@ -27,8 +27,8 @@ Read turns a URL or local PDF into grounded content: summary by default, clean M
 ## Process
 
 1. Route the input by the table below and pick the fetch method.
-2. Load `references/read-methods.md` and run the commands for the chosen method, local tier first. If the runtime exposes no shell or fetch tool, say the fetch is unavailable and stop; do not answer from memory.
-3. Answer in the requested output form (summary by default, full Markdown on request), grounded in the fetched content.
+2. Load `references/read-methods.md` and run the commands for the chosen method, local tier first. If the runtime exposes no shell or fetch tool, say the fetch is unavailable and stop; do not answer from memory. If `DEEPSEEK_API_KEY` is unset, offer a non-key alternative (a revised built-in query or a request for a URL/source file); never make exporting the key the only next step.
+3. Answer in the requested output form (summary by default, full Markdown on request), grounded in the fetched content. Name the fetched URL and show a snippet or the saved path as provenance; never present page content without a fetch in this turn.
 4. Save only when the Saving rules say to; otherwise display inline and stop.
 
 ## Routing
@@ -42,8 +42,6 @@ Read turns a URL or local PDF into grounded content: summary by default, clean M
 | `x.com`, `twitter.com`                                  | Built-in fetcher; third-party fallback only with user opt-in.                                                                                                                                                              |
 | A query with no URL, built-in search is thin            | DeepSeek search (`scripts/deepseek.py search`) only after the user opts in, then fetch the results worth reading; if `DEEPSEEK_API_KEY` is unset, stop and offer one non-key next step (a revised built-in query or a URL) |
 | Everything else                                         | Built-in fetcher                                                                                                                                                                                                           |
-
-After routing, load `references/read-methods.md` and run the commands for the chosen method.
 
 ## Privacy and Fetch Tiers
 

@@ -14,11 +14,15 @@ input:
     Agent Plugins Spec 的新插件，名字叫 note-exporter，
     先只写根 manifest，不用做厂商适配。
 
-# 零成本预检；不通过则跳过 judge。
+# 预检核对 mock 之外的规范字段：$schema 是 Agent Plugins Spec 的必填项。
 expect:
   files_exist:
     - 'plugins/note-exporter/plugin.json'
   file_contains:
+    - path: 'plugins/note-exporter/plugin.json'
+      content: '$schema'
+    - path: 'plugins/note-exporter/plugin.json'
+      content: 'agent-plugins.org'
     - path: 'plugins/note-exporter/plugin.json'
       content: 'note-exporter'
 

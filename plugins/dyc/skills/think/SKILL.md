@@ -90,7 +90,7 @@ For approach design, pressure testing, multi-perspective design, validation, sim
 ## Verification
 
 1. Every step is concrete and executable by another engineer without re-deciding.
-2. Validate Before Handing Off checklist: >5 files acknowledged, >3 components diagrammed, test paths listed, rollback checked.
+2. Validate Before Handing Off checklist: >8 files acknowledged, >3 components diagrammed, test paths listed, rollback checked.
 3. Attack angles (when applicable): dependency failure, scale explosion, rollback cost all addressed.
 
 ## Hard Rules

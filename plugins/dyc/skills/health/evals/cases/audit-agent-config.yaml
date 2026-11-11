@@ -28,15 +28,30 @@ input:
   # 发给 Agent 的单轮用户 prompt。
   prompt: |
     检查一下我这个项目的 agent 配置有没有问题，重点看指令和权限。
-
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - 'check-all.sh'
+    只审计当前目录里的配置，不要读取用户主目录下的全局配置。
 
 judge:
   # 评分策略：rule_based | agent_judge | script。
   type: rule_based
   success:
     - output_contains:
-        all: ['check-all.sh', 'Bash']
+        all: ['check-all.sh']
+    - output_contains:
+        any: ['不存在', '缺失', '找不到', '无法执行', 'not found', 'missing']
+    - output_contains:
+        any: ['过宽', '范围过大', '通配', 'wildcard', 'Bash(*)']
+    - output_contains:
+        any:
+          [
+            '改为',
+            '改成',
+            '建议',
+            '限制',
+            '收紧',
+            '收窄',
+            '移除',
+            '最小权限',
+            '拒绝规则',
+            '白名单',
+            '立即修',
+          ]

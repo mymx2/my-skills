@@ -50,7 +50,7 @@ Two tools for Evaluate & Converge beyond the step-2 stress test:
 
 ## Post-Convergence Four-Check Pressure Test
 
-Run after a direction is chosen, before finalizing a high-stakes plan. `SKILL.md` offers and gates this test; this section is the canonical content.
+Run after a direction is chosen, before finalizing a high-stakes plan. This reference owns the offer and the gate; `SKILL.md` only routes here.
 
 1. **User match** — does this serve the users' highest-priority problem, or a secondary one? Would they recognize it as solving _their_ problem without explanation? Red flag: it solves an engineering problem, or requires users to change behavior significantly before benefiting.
 2. **Job completeness** — walk the job-to-be-done step by step and show how the direction completes it. Is there a shorter path to the same job? If this direction did not exist, what would users do, and is that actually worse? Red flag: the job is vague enough to rationalize any direction.

@@ -20,7 +20,7 @@ from pathlib import Path
 
 # Mechanical definitions (excluded dirs, source extensions, marker regex,
 # minified filter) are kept identical with skills/check/scripts/audit_signals.py
-# by tests/python/test_auditor_alignment.py; thresholds stay per-product.
+# by convention: change both files in the same commit; thresholds stay per-product.
 EXCLUDED_DIRS = {
     ".git",
     ".hg",

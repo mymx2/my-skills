@@ -41,8 +41,6 @@ npx skills add <source> -g
 ```
 ````
 
-````
-
 ### 4. Prerequisites / 前置条件
 
 列出插件依赖的外部工具、环境变量、账号等。MCP 插件必须在此文档化所有 env vars。
@@ -100,11 +98,11 @@ npx skills add <source> -g
 - 不伪造不存在的功能或文件
 - 不复制 SKILL.md 的完整内容
 - 不包含硬编码的凭证或个人路径
-- 不省略省略的文件——如果有组件被刻意省略，在 README 中说明原因
+- 不隐瞒被省略的文件——如果有组件被刻意省略，在 README 中说明原因
 
 ## 最小 README 模板
 
-```markdown
+````markdown
 # <Display Name>
 
 <一句话描述>
@@ -115,9 +113,9 @@ npx skills add <source> -g
 
 ## Installation
 
-\`\`\`bash
+```bash
 npx skills add <source>
-\`\`\`
+```
 
 ## Prerequisites
 
@@ -132,5 +130,4 @@ npx skills add <source>
 ## License
 
 <SPDX 标识符>
-```
 ````

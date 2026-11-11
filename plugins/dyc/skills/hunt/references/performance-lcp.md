@@ -77,7 +77,7 @@ Re-run the trace with `reload: true` and compare the subpart breakdown; the bott
 **Audit Common Issues** (lazy viewport images, missing fetchpriority, render-blocking scripts):
 
 ```javascript
-;() => {
+function () {
   const issues = []
 
   document.querySelectorAll('img[loading="lazy"]').forEach(img => {

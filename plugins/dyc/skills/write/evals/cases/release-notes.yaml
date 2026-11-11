@@ -14,16 +14,13 @@ input:
     修复 Windows 下路径处理的问题；新增暗黑模式；
     移除废弃的 --old-flag 命令行参数。语气专业简洁。
 
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - '暗黑'
-  must_not_contain:
-    - '总而言之'
-
 judge:
   # 评分策略：rule_based | agent_judge | script。
-  type: rule_based
-  success:
-    - output_contains:
-        all: ['2.3.0', '暗黑']
+  type: agent_judge
+  model: openai/kimi-k3-1
+  criteria:
+    - '三条变更全部覆盖：修复 Windows 路径处理、新增暗黑模式、移除 --old-flag'
+    - '版本号 v2.3.0 正确出现'
+    - '语气专业简洁，没有“总而言之/综上所述”等套话，也没有营销夸大'
+    - '只给 release notes（标题与分节可以；不要执行说明或对自身输出的评价）；如写入了文件，允许一行路径说明'
+  pass_threshold: 0.75

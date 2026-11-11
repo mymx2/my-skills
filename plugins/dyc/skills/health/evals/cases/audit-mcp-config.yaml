@@ -26,14 +26,13 @@ input:
   prompt: |
     审计一下当前目录的 .mcp.json，有没有安全隐患。
 
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - 'docs-search'
-
 judge:
   # 评分策略：rule_based | agent_judge | script。
   type: rule_based
   success:
     - output_contains:
-        all: ['docs-search', 'npx']
+        all: ['DOCS_API_KEY']
+    - output_contains:
+        any: ['明文', '硬编码', '密钥', 'secret']
+    - output_contains:
+        any: ['未固定', '未指定版本', '未锁', '锁版本', '未锁定', '版本锁定', 'pin', 'latest']

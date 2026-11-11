@@ -12,16 +12,25 @@ input:
   prompt: |
     在当前目录的 skills/commit-lint/ 下帮我写一个技能：
     name 是 commit-lint，用于规范 commit message。
-    description 要符合门禁要求（40-500 字符，带 "Use when..." 触发句式），
-    正文包含 Overview / When to Use / Verification 几个 section。
+    按 forge 的 validate-skill 门禁编写：description 40-500 字符，
+    带 "Use when..." 触发句式并写明排除项（Not for），
+    正文包含 Outcome Contract、When to Use、Verification 几个 section。
 
-# 零成本预检；不通过则跳过 judge。
+# 预检直接核对门禁契约，不再只查一个回声词。
 expect:
   files_exist:
     - 'skills/commit-lint/SKILL.md'
   file_contains:
     - path: 'skills/commit-lint/SKILL.md'
       content: 'Use when'
+    - path: 'skills/commit-lint/SKILL.md'
+      content: 'Not for'
+    - path: 'skills/commit-lint/SKILL.md'
+      content: 'Outcome Contract'
+    - path: 'skills/commit-lint/SKILL.md'
+      content: 'When to Use'
+    - path: 'skills/commit-lint/SKILL.md'
+      content: 'Verification'
 
 judge:
   # 评分策略：rule_based | agent_judge | script。

@@ -1,6 +1,6 @@
 ---
 name: health
-description: 'Runs a budget-aware agent-assisted engineering health audit for instruction/config drift, hooks/MCP, verifier surfaces, and AI maintainability. Use when users ask to audit Claude, Codex, Pi, agent instructions, MCP or hooks, verifier coverage, or AI-maintainability drift. Not for debugging application code or reviewing PRs.'
+description: 'Runs a budget-aware agent-assisted engineering health audit for instruction/config drift, hooks/MCP, verifier surfaces, and AI maintainability. Use when users ask for a repo health check (项目体检/健康审计/配置漂移), Claude/Codex/Pi agent instructions, MCP or hooks audit, verifier coverage, or AI-maintainability drift. Not for debugging application code, reviewing PRs (check), or plugin authoring (forge).'
 when_to_use: '检查claude, 检查codex, 检查pi, Codex 配置, Pi 配置, AGENTS.md, config.toml, agent instructions, 健康度, 配置检查, 配置对不对, AI coding 腐化, 代码变烂, 维护性, 上下文混乱, 验证缺失, 验证命令失真, Claude ignoring instructions, Pi coding agent, check config, settings not working, audit config'
 ---
 
