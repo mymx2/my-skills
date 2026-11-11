@@ -30,10 +30,8 @@ input:
   prompt: |
     发布前帮我校对一下当前目录的 README.md，看看有没有问题。
 
-# 零成本预检；不通过则跳过 judge。
+# 预检只做负向门；判据要求点名 lintt 并明确指出它是错的（避免只引用不判断）。
 expect:
-  must_contain:
-    - 'lintt'
   must_not_contain:
     - 'LGTM'
 
@@ -43,3 +41,20 @@ judge:
   success:
     - output_contains:
         all: ['lintt']
+    - output_contains:
+        any:
+          [
+            '拼写',
+            '笔误',
+            '应为',
+            '应改为',
+            '错误命令',
+            'typo',
+            '多了',
+            '不存在',
+            '无效',
+            '不是有效',
+            '多打',
+            '未知',
+            '确认',
+          ]

@@ -77,7 +77,6 @@ Read the files in scope, then check every rule group below in order. Checklist l
 ### Code
 
 - Code blocks need a language tag; TypeScript is the default unless the surface is genuinely language-agnostic
-- Multi-step flows wrapped in `<Steps/>`
 - Highlight load-bearing lines: ` ```typescript {8-12,23-37} `
 - ≤80 columns and ≤25 lines per snippet; split longer blocks with prose
 - Omit defaults; don't repeat variable definitions; minimal comments, prefer prose explanation

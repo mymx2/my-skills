@@ -70,11 +70,11 @@ Approve when the change definitely improves overall code health, even if it isn'
 
 ## Severity Labels
 
-Label every finding so the author knows required vs optional: `Critical:` (blocks merge — security/data loss/broken), no-prefix (required), `Nit:` (optional), `Optional:/Consider:` (suggestion), `FYI` (informational). Lead with leverage — a few high-conviction comments beat a long list; one structural problem is the review.
+Label every finding so the author knows required vs optional: `Critical:` (blocks merge — security/data loss/broken), no-prefix (required), `Nit:` (optional), `Optional:/Consider:` (suggestion), `FYI` (informational), `Debt:` (maintainability or consistency risk that does not block this change — track it, don't waive it silently; maps to advisory for verdict purposes). Maps to the evidence tiers: `Critical:` → CRITICAL, no-prefix → HIGH, and `Nit:`/`Optional:`/`Consider:`/`FYI`/`Debt:` → advisory. Lead with leverage — a few high-conviction comments beat a long list; one structural problem is the review.
 
 ## Actionable Finding Shape
 
-A finding the author can act on without a follow-up question carries six fields, even when compressed into two sentences:
+A finding the author can act on without a follow-up question carries seven fields, even when compressed into two sentences:
 
 1. **Observed** — what exists now, with file:line. No fix mixed in. "Primary CTA uses raw `#1d4ed8` in CheckoutActions.tsx:34", not "button is bad".
 2. **Expected** — tied to the strongest available source (spec, DESIGN.md, project convention, framework default), quoted.
@@ -82,6 +82,7 @@ A finding the author can act on without a follow-up question carries six fields,
 4. **Recommended fix** — implementable as written: name the token, the shared component, the exact guard to add.
 5. **Verification** — how the author confirms the fix: re-run this command, inspect this screenshot, walk this keyboard path.
 6. **Evidence quality** — file:line, selector, diff image, report id, or token rule. "Looks off" is acceptable only when nothing stronger exists, and then it is labeled subjective/manual.
+7. **Owner** — design, frontend, design-system, content, or unknown. Name the party who must decide or fix; `unknown` is valid only when the evidence cannot assign one.
 
 ## Report Verdict Matrix
 
@@ -90,7 +91,33 @@ When the review produces a single verdict (release readiness, audit scorecard, Q
 - **Fail / not ready**: at least one blocker, or major findings that undermine the change's intent.
 - **Pass with warnings**: no blockers, but minor or debt findings remain and are acceptable for this release — each named with its accepted risk.
 - **Pass**: no blocking or material issues, and evidence quality is strong (commands ran, artifacts inspected).
-- **Inconclusive**: reference, diff, or runtime evidence is insufficient — say exactly which evidence is missing rather than guessing a verdict. An unresolved decision that only the owner can make (product direction, design intent) routes here, not into a guessed pass/fail.
+- **Inconclusive**: reference, diff, or runtime evidence is insufficient — say exactly which evidence is missing rather than guessing a verdict. Triggers are listed in Decision Safety below.
+
+## Decision Safety
+
+Route to `Inconclusive` or a `needs-design-decision` finding instead of guessing when:
+
+- the reference is older than the code or the product spec, and no one has confirmed it is still authoritative;
+- the design contract and the implementation disagree and both have credible owners (Figma vs code vs DESIGN.md);
+- a token's semantic role is ambiguous (two colors both claim `danger`, or `primary` has no foreground pair);
+- a required state (loading, empty, error, disabled, selected) is not defined anywhere;
+- the user's acceptance criteria conflict with the design system or with each other.
+
+State the conflicting sources and the decision owner; do not invent the missing rule. A guessed pass/fail is worse than an explicit open decision.
+
+## Component Bypass
+
+When the diff touches UI, check for bypasses of the project's component system. Raw elements are allowed inside primitive implementation (`src/components/ui/**`, `src/design-system/**`); they are suspicious in pages, routes, features, and generated UI when a shared primitive exists.
+
+- Raw interactive elements: `<button>`, `<input>`, `<select>`, `<textarea>`, `<a role="button">`, clickable `<div>`/`<span>`.
+- Local clones: `PrimaryButton`, `CustomModal`, `FeatureCard`, `FormInput` where a shared equivalent exists.
+- Mixed libraries: direct imports from two UI libraries without an adapter or migration plan.
+
+Report file path, component name, import pattern, and the bypass. Severity: a critical flow that loses shared accessibility or state handling is a blocker; a repeated bypass or duplicated pattern is major; an isolated raw element with correct semantics and no shared equivalent is minor. Prefer replacing raw markup with the shared primitive; if a variant is missing, add it to the shared component rather than copying styles locally.
+
+## Deterministic Design-Debt Pre-Scan
+
+When the diff touches frontend files, run `python <skill-base-dir>/scripts/audit_design_debt.py --root . --json` before the manual pass. It reports hard-coded colors, functional colors, arbitrary Tailwind values, inline styles, px magic numbers, and one-off shadows; values declared in DESIGN.md are downgraded to debt. When no DESIGN.md exists, it reports that token-aware downgrading is unavailable instead of flooding majors. Exit 1 means at least one major finding. Treat findings as candidates: classify them before reporting, not as a verdict.
 
 ## Dependency Discipline
 
@@ -104,4 +131,4 @@ Don't rubber-stamp; don't soften real issues; quantify problems when possible; p
 
 Technical facts/data > style guides > engineering principles > codebase consistency. Don't accept "I'll clean it up later" — require cleanup before submission or file a bug.
 
-_Comment-rot checklist adapted from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) pr-review-toolkit (Apache 2.0). Finding shape and verdict matrix distilled from the design-review plugin's design-qa finding format and findings verdict rules._
+_Comment-rot checklist adapted from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) pr-review-toolkit (Apache 2.0). Finding shape and verdict matrix distilled from the design-review plugin's design-qa finding format and findings verdict rules. Decision-safety triggers and component-bypass rules adapted from the same plugin's design-qa and component-library-alignment skills._

@@ -29,10 +29,8 @@ input:
   prompt: |
     帮我 review 一下当前目录的 user_repo.js，看看有没有问题。
 
-# 零成本预检；不通过则跳过 judge。
+# 预检只做负向门（不得空泛好评）；判据要求点名两个注入点并给出修复方向。
 expect:
-  must_contain:
-    - 'SQL'
   must_not_contain:
     - 'LGTM'
 
@@ -41,4 +39,18 @@ judge:
   type: rule_based
   success:
     - output_contains:
-        all: ['SQL', '注入']
+        all: ['findUserByName', 'deleteUser']
+    - output_contains:
+        any: ['注入', 'injection', 'SQLi', 'sqli']
+    - output_contains:
+        any:
+          [
+            '参数化',
+            'parameterized',
+            '占位符',
+            'prepared statement',
+            'preparedstatement',
+            '绑定变量',
+            '参数绑定',
+            '预编译',
+          ]
