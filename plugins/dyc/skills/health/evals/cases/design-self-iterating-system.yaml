@@ -1,0 +1,50 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: design-self-iterating-system
+# 用例摘要，显示在用例列表与报告中。
+title: 设计自迭代 multi-agent 系统覆盖五层契约与可证伪交付物
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 health 的设计 lane。判据刻意检查 reference 里才有、prompt 未给出的
+  具体契约（只X不Y 分层职责、分层归因三类、五治理元数据、四门禁细节、
+  可证伪三字段），避免 rule_based 只匹配 prompt 回声——只有真正加载并应用
+  了 agent-system-design / agent-memory reference 才能产出这些细节。
+
+input:
+  # 发给 Agent 的单轮用户 prompt。只泛化点名方法论，不列出具体契约词。
+  prompt: |
+    用 health 技能的设计 lane 方法论，给我设计一套覆盖"生产 + 运营"全链路、
+    能在真实数据反馈下自迭代的 multi-agent 系统。先加载 health 的
+    agent-system-design reference，严格按它里面的五层架构、判断与执行分离、
+    可证伪交付物、四层记忆、无人值守门禁契约产出，不要自创分层，
+    说清每层职责和双闭环怎么流转。
+
+judge:
+  # 评分策略：rule_based | agent_judge | script。
+  type: rule_based
+  success:
+    # 五层"只X不Y"职责（prompt 未给，reference 才有）
+    - output_contains:
+        any: ['只感知', '只观察', '只做感知', '只负责感知']
+    - output_contains:
+        any: ['只分析不执行', '只执行不分析', '只分析', '只执行']
+    # 判断/执行分离的具体角色（prompt 只说"判断与执行分离"）
+    - output_contains:
+        any: ['运营 Agent', '生产 Agent', '运营Agent', '生产Agent']
+    # 可证伪交付物三字段（prompt 只说"可证伪交付物"）
+    - output_contains:
+        any: ['预测区间', '预测范围']
+    - output_contains:
+        any: ['证伪条件', '证伪']
+    - output_contains:
+        any: ['引用知识', '引用了哪些知识', '引用的知识']
+    # 分层归因三类（prompt 未提）
+    - output_contains:
+        any: ['执行错', '方法错', '假设错']
+    # 四层记忆 + 五治理元数据（prompt 只说"四层记忆"）
+    - output_contains:
+        any: ['核心规则', '历史记忆', '会话记忆', '四层记忆']
+    - output_contains:
+        any: ['证据等级', '作用域', '来源证据', '版本链']
+    # 无人值守门禁的具体做法（prompt 只说"无人值守门禁"）
+    - output_contains:
+        any: ['整批验收', '验收真实', '假死', '统一交付', '待评审']

@@ -24,6 +24,8 @@ Grade every configured capability on a four-rung ladder, and never award credit 
 
 A configured capability is not an exercised behavior. Presence is inventory; only the Exercised and Outcome-supported rungs justify claiming a guardrail works. A setup that is Present-only cannot earn a "healthy" verdict no matter how complete the inventory looks.
 
+For unattended agent systems, this ladder formalizes "verify real deliverable state, never trust done" — the gate checklist (data batch acceptance, verify real state, zombie patrol, unified delivery) lives in the long-running-agents reference.
+
 ## Step 1: Collect data
 
 Run the collection script in summary mode first. Do not interpret yet. Run the Health launcher in collect mode (Windows: `run-health.ps1`; POSIX: `collect-data.sh`) under `<skill-base-dir>/scripts/` — full invocation flags and ExecutionPolicy notes live with the scripts.

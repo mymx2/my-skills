@@ -1,0 +1,33 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: diagnose-stagnant-system
+# 用例摘要，显示在用例列表与报告中。
+title: 诊断现有 agent 系统为何越跑越差并给修复优先级
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 health 的诊断模式：用户带着现有 agent 系统来问"为什么不行"——
+  各环节都提效但整体没提速、方案越产越多质量却没变好。产出应按症状
+  命中即定位（能力孤岛/缺上下文流转、交付物不可证伪/缺预期-真实对账），
+  给出根因与修复优先级，而不是重写代码。
+
+input:
+  # 发给 Agent 的单轮用户 prompt。
+  prompt: |
+    我们现有的 agent 系统单点都提效了，但整体业务没提速；方案越产越多，
+    质量却不随运行次数提升。帮我诊断这套自迭代 agent 系统为什么越跑越差，
+    定位缺失环节并给出修复优先级。
+
+judge:
+  # 评分策略：rule_based | agent_judge | script。
+  type: rule_based
+  success:
+    # 能力孤岛 / 上下文流转
+    - output_contains:
+        any: ['能力孤岛', '上下文流转', '上下文', '孤岛']
+    # 不可证伪 / 预期-真实对账
+    - output_contains:
+        any: ['可证伪', '证伪', '对账', '预期', '预注册']
+    # 根因 + 修复优先级
+    - output_contains:
+        any: ['根因', '缺失', '缺']
+    - output_contains:
+        any: ['优先级', '修复', '先', '顺序']
