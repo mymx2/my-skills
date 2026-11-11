@@ -23,6 +23,8 @@ Forge 是插件与技能的全生命周期路由层：判断任务属于哪个�
 - **Evidence**: `scripts/validate-plugin.ts` 退出码；`npx skills list` 状态；校验器退出码。
 - **Authorization**: 搜索、查表、起草可直接做；安装、更新、移除会改动用户环境，经确认后执行。
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - 从零创建标准插件（plugin.json + extensions + init.ts）。

@@ -445,6 +445,67 @@ export function checkPortableInvocations(root: string, skillFiles: string[]): vo
 }
 
 /**
+ * 跨厂商可移植面：prose 不得绑定某一家的调用语法。
+ *   - `/skill-name` 是 Claude Code 的 slash 语法，Codex / Qoder / CodeBuddy
+ *     不认；改为按技能名提及。
+ *   - 裸 `python <path>` 在只有 python3 的 POSIX 上会失败；写 python3，
+ *     并给出 Windows 的 `python` 回退说明。
+ * 代码围栏内跳过：里面可能是真实命令或教学示例。
+ */
+export function checkCrossVendorSurface(root: string, skillFiles: string[]): void {
+  const skillNames = new Set<string>()
+  for (const skillMd of skillFiles) {
+    const skillDir = path.dirname(skillMd)
+    skillNames.add(path.basename(skillDir))
+    const parent = path.dirname(skillDir)
+    if (path.basename(parent) !== 'skills' || !existsSync(parent)) continue
+    for (const entry of readdirSync(parent, { withFileTypes: true })) {
+      if (entry.isDirectory() && existsSync(path.join(parent, entry.name, 'SKILL.md'))) {
+        skillNames.add(entry.name)
+      }
+    }
+  }
+  // 长名优先，避免短名截断长名的匹配；技能名只含 [a-z0-9-]，插入正则安全。
+  const names = [...skillNames].sort((a, b) => b.length - a.length)
+
+  const offenders: string[] = []
+  for (const skillMd of skillFiles) {
+    const refsDir = path.join(path.dirname(skillMd), 'references')
+    const scan = [skillMd, ...rglobMd(refsDir)]
+    for (const file of scan) {
+      let inCode = false
+      readText(file)
+        .split(/\r\n|\r|\n/)
+        .forEach((line, idx) => {
+          if (line.trimStart().startsWith('```')) {
+            inCode = !inCode
+            return
+          }
+          if (inCode) return
+          for (const name of names) {
+            if (new RegExp(`(^|[\\s\`'"(])/${name}(?![\\w-])`).test(line)) {
+              offenders.push(`${relPosix(root, file)}:${idx + 1}: slash command /${name}`)
+              break
+            }
+          }
+          if (/`python\s+(?:<skill-base-dir>|\$|["'.])/.test(line)) {
+            offenders.push(`${relPosix(root, file)}:${idx + 1}: bare python invocation`)
+          }
+        })
+    }
+  }
+  if (offenders.length > 0) {
+    fail(
+      'NON-PORTABLE VENDOR SURFACE:\n  ' +
+        offenders.join('\n  ') +
+        '\n  Name skills instead of slash commands, and call Python as python3 ' +
+        '(with a Windows fallback note) so the skill works outside Claude Code.',
+    )
+  }
+  console.log(`ok: cross-vendor surface (${skillNames.size} skill names)`)
+}
+
+/**
  * 技能必须相互独立、解耦：任何技能文件不得以文件路径引用其他技能的
  * SKILL.md（`skills/<name>/SKILL.md` 形态，由 SKILL_REF_RE 匹配）。
  * 需要协作时按名字提及技能，不引用文件。代码围栏内的示例不算违规

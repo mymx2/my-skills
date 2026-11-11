@@ -12,6 +12,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vite-plus/test'
 import {
   checkContextClassifierLiterals,
+  checkCrossVendorSurface,
   checkDescriptionConformance,
   checkMarkdownLinks,
   checkPortableSkillSurface,
@@ -271,5 +272,40 @@ describe('checkSkillIsolation', () => {
     const root = tmp()
     const skill = writeFile(root, 'skills/think/SKILL.md', '```\nskills/check/SKILL.md\n```\n')
     checkSkillIsolation(root, [skill])
+  })
+})
+
+describe('checkCrossVendorSurface', () => {
+  it('拒绝指向兄弟技能的 slash 命令', () => {
+    const root = tmp()
+    writeFile(root, 'skills/alpha/SKILL.md', '# alpha\n')
+    const beta = writeFile(
+      root,
+      'skills/beta/SKILL.md',
+      '# beta\n\nRoute to `/alpha` for planning.\n',
+    )
+    expectFail(() => checkCrossVendorSurface(join(root, 'skills'), [beta]), 'slash command /alpha')
+  })
+
+  it('拒绝裸 python 调用', () => {
+    const root = tmp()
+    const file = writeFile(root, 'SKILL.md', '# x\n\nRun `python <skill-base-dir>/scripts/a.py`.\n')
+    expectFail(() => checkCrossVendorSurface(root, [file]), 'bare python')
+  })
+
+  it('技能名与 python3 调用通过', () => {
+    const root = tmp()
+    const file = writeFile(
+      root,
+      'SKILL.md',
+      '# x\n\nUse the alpha skill. Run `python3 <skill-base-dir>/scripts/a.py`.\n',
+    )
+    expect(() => checkCrossVendorSurface(root, [file])).not.toThrow()
+  })
+
+  it('代码围栏内的 slash 示例不算违规', () => {
+    const root = tmp()
+    const file = writeFile(root, 'SKILL.md', '# x\n\n```\n/alpha\n```\n')
+    expect(() => checkCrossVendorSurface(root, [file])).not.toThrow()
   })
 })

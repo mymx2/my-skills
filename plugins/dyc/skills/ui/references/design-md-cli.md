@@ -69,7 +69,7 @@ Token values come from the user or existing token references; never invent color
 
 ## Validate
 
-1. 先跑本地确定性结构审计：`python <skill-base-dir>/scripts/audit_design_md.py DESIGN.md --contrast --json`；blocker/major 先修，再看官方 lint。该脚本是严格项目审计，官方 lint 仍是规范权威；脚本只读、纯 stdlib，退出码 1 表示存在 blocker/major。
+1. 先跑本地确定性结构审计：`python3 <skill-base-dir>/scripts/audit_design_md.py DESIGN.md --contrast --json`；blocker/major 先修，再看官方 lint。该脚本是严格项目审计，官方 lint 仍是规范权威；脚本只读、纯 stdlib，退出码 1 表示存在 blocker/major。
 2. 运行 `npx @google/design.md lint DESIGN.md`（Windows/PowerShell 上用 `designmd` 别名，机制见 CLI reference 的 Windows 段）。
 3. error 级 findings 必须修完再交付；warning 级逐条判断，不修的在交付说明里列出。
 4. 完整命令与选项表见 `design-md-cli-reference` reference。

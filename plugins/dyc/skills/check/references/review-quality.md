@@ -117,7 +117,7 @@ Report file path, component name, import pattern, and the bypass. Severity: a cr
 
 ## Deterministic Design-Debt Pre-Scan
 
-When the diff touches frontend files, run `python <skill-base-dir>/scripts/audit_design_debt.py --root . --json` before the manual pass. It reports hard-coded colors, functional colors, arbitrary Tailwind values, inline styles, px magic numbers, and one-off shadows; values declared in DESIGN.md are downgraded to debt. When no DESIGN.md exists, it reports that token-aware downgrading is unavailable instead of flooding majors. Exit 1 means at least one major finding. Treat findings as candidates: classify them before reporting, not as a verdict.
+When the diff touches frontend files, run `python3 <skill-base-dir>/scripts/audit_design_debt.py --root . --json` before the manual pass. It reports hard-coded colors, functional colors, arbitrary Tailwind values, inline styles, px magic numbers, and one-off shadows; values declared in DESIGN.md are downgraded to debt. When no DESIGN.md exists, it reports that token-aware downgrading is unavailable instead of flooding majors. Exit 1 means at least one major finding. Treat findings as candidates: classify them before reporting, not as a verdict.
 
 ## Dependency Discipline
 

@@ -26,6 +26,8 @@ RepoWiki generates a DeepWiki-style repository analysis report from repository s
 - **Output**: 单个 `REPOWIKI.md`（覆盖模式：已存在则覆盖）。
 - **Authorization**: 只写 `REPOWIKI.md` 一个文件，不改动仓库其他任何文件。
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Generating a repository analysis report or project documentation.

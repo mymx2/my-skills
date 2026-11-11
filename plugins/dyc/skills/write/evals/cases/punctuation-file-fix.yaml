@@ -1,0 +1,27 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: punctuation-file-fix
+# 用例摘要，显示在用例列表与报告中。
+title: 原地修复中文标点并通过标点门（产物断言）
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 write 在"改文件"模式下真的把修复写回了 draft.md，而不是只在回答里贴出
+  修改建议。评分由脚本重跑 write 自带的标点门禁并检查核心内容仍在，不依赖
+  final_message 的自述。
+
+context:
+  files:
+    'draft.md': |
+      # 发布流程
+
+      我们的发布流程分为三步, 先冻结代码, 再跑回归测试, 最后灰度发布. 整个过程大约需要 2 天, 期间不合并新功能.
+
+input:
+  # 发给 Agent 的单轮用户 prompt。
+  prompt: |
+    修复 draft.md 里的中文标点问题，保持原意和结构，直接写回 draft.md。
+
+judge:
+  # 产物断言：检查文件内容并重跑标点门。
+  type: script
+  script_path: evals/checks/punctuation-gate.sh
+  pass_threshold: 1.0

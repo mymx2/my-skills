@@ -6,7 +6,8 @@
  *   1. frontmatter 契约：可解析、name 匹配目录、目录名 kebab-case、
  *      description 40–500 且含触发/排除提示
  *   2. 隔离 grep：prose 中零 `skills/<name>/SKILL.md` 跨技能文件引用
- *   3. 可移植 grep：零个人路径、裸仓库相对调用、私有上下文、AI 署名
+ *   3. 可移植 grep：零个人路径、裸仓库相对调用、slash 厂商语法、裸 python、
+ *      私有上下文、AI 署名
  *   4. 内容红线：Markdown prose 中零分类器敏感指令字面量
  *   5. 引用完整性：prose 提到的 references/ agents/ scripts/ 路径真实存在
  *   6. 触发词区分度：when_to_use 与兄弟技能 Jaccard < 0.5（不在 skills/ 树中时跳过）
@@ -26,6 +27,7 @@ import { pathToFileURL } from 'node:url'
 import {
   checkAttributionLeak,
   checkContextClassifierLiterals,
+  checkCrossVendorSurface,
   checkDescriptionConformance,
   checkPersonalPaths,
   checkPortableInvocations,
@@ -177,6 +179,7 @@ export function validateSkill(input: string): string[] {
     checkPersonalPaths(skillMdFiles)
     checkPortableInvocations(skillDir, [skillFile])
     checkPortableSkillSurface(skillDir, skillMdFiles)
+    checkCrossVendorSurface(skillDir, [skillFile])
     checkAttributionLeak(skillDir)
   })
 

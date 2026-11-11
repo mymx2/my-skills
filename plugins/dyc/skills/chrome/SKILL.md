@@ -16,6 +16,8 @@ If the browser did not actually do it, it did not happen. Report from tool outpu
 - Authorization: browser operations only. No file system writes, no code edits, no credential entry unless the current turn explicitly asks.
 - Output: the interaction result or the captured artifact, with any unreachable step named explicitly.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Automating page interactions: form filling, clicking, navigation, scrolling.

@@ -20,7 +20,7 @@ Do not send authenticated, internal, or otherwise sensitive URLs to third-party 
 
 ## DeepSeek Search and Fetch
 
-Needs `DEEPSEEK_API_KEY` from the DeepSeek platform, exported in the shell profile. Without it the script exits 2 and sends nothing. When the key is unset, stop and give one concrete non-key next step: propose one or two revised built-in search queries, or ask for a URL or source file. Do not only say the built-in path exists or ask the user to set the key.
+Needs `DEEPSEEK_API_KEY` from the DeepSeek platform, set as an environment variable (shell profile on POSIX; user or system environment on Windows). Without it the script exits 2 and sends nothing. When the key is unset, stop and give one concrete non-key next step: propose one or two revised built-in search queries, or ask for a URL or source file. Do not only say the built-in path exists or ask the user to set the key.
 
 ```bash
 python3 "$READ_SCRIPT_DIR/deepseek.py" search "{query}" --count 10
@@ -66,7 +66,7 @@ If local extraction fails, a third-party PDF reader may be used only for a publi
 # Best quality (requires: pip install marker-pdf)
 marker_single /path/to/file.pdf --output_dir "${READ_OUTPUT_DIR:-/tmp/read-output}"
 
-# Fast, text-heavy PDFs (requires: brew install poppler)
+# Fast, text-heavy PDFs (requires poppler: brew install poppler, apt install poppler-utils, or scoop install poppler)
 pdftotext -layout /path/to/file.pdf - | sed 's/\f/\n---\n/g'
 
 # Python fallback (requires pypdf)

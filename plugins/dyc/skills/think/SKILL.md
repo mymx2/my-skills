@@ -22,6 +22,8 @@ Think turns rough ideas into approved, decision-complete plans before any code i
 - Output: one recommended direction or a handoff plan with assumptions and verification steps.
 - Authorization: planning only. Design approval does not authorize implementation, file writes, or public actions.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Planning architecture, design direction, or feature feasibility before implementation.

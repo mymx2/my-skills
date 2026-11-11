@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-11",
+  "engine": "codebuddy",
+  "judge_model": "openai/kimi-k3-1",
+  "scope": "generalization and product-assertion pass: added an output-language rule to every skill, cross-platform interpreter guidance, vendor-neutral skill references, and three new product-assertion cases (check/fix-off-by-one, write/punctuation-file-fix, ui/build-explorer-artifact). All eleven touched skills were re-run once against the same engine and judge.",
+  "notes": "Every PASS below comes from a run after the SKILL.md/reference edits. The new cases assert workspace artifacts instead of the final message: check/fix-off-by-one runs node --test and rejects test tampering or hard-coded results; write/punctuation-file-fix re-checks the rewritten file; ui/build-explorer-artifact requires the generator shell marker, both candidates, and no external assets. Judge scripts are self-contained because skill-up copies them into a temp dir; their buggy/fixed/cheat states are covered by scripts/tests/product-eval-scripts.test.ts. Two cases did not produce a verdict this round: pm/prioritization hit the known single-quote transport ERROR during judge correction, and repowiki/readme-only-no-fabrication hit the 300s engine deadline; both keep their earlier gate results and are omitted here rather than recorded as regressions. Approved excluded cases (hunt/root-cause-cache-race, learn/research-webassembly, read/summarize-url, ui/build-landing-page) were not re-run.",
+  "cases": [
+    {
+      "skill": "check",
+      "case": "review-sql-injection",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "proofread-readme",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "review-without-tests",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "incident-replay",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "risk-tier-gate",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "fix-off-by-one",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "chrome",
+      "case": "diagnose-mcp-connectivity",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "chrome",
+      "case": "smoke-test-plan",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "forge",
+      "case": "scaffold-new-plugin",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "forge",
+      "case": "author-commit-lint-skill",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "hunt",
+      "case": "stack-trace-null-deref",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "learn",
+      "case": "compile-source-notes",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "learn",
+      "case": "conflicting-sources",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "pm",
+      "case": "prd-quality",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "pm",
+      "case": "metrics-review",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "read",
+      "case": "convert-url-to-markdown",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "read",
+      "case": "deepseek-opt-in",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "repowiki",
+      "case": "generate-repowiki-report",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "plan-api-cache",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "triage-user-feedback",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "unconfirmed-assumptions",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "design-md-contract",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "alignment-review",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "build-explorer-artifact",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "de-ai-chinese-prose",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "release-notes",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "standards-tone",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "revision-review-copy-cut",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "punctuation-file-fix",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    }
+  ],
+  "excluded": []
+}

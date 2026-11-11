@@ -154,7 +154,8 @@ plugins/<name>/
 - **init.ts 必须幂等**：重复运行结果一致，每次都从标准源重新生成
 - **四个 marketplace**：新插件必须同时注册 `.claude-plugin/marketplace.json`（Claude Code）、`.agents/plugins/marketplace.json`（Codex）、`.qoder-plugin/marketplace.json`（Qoder）和 `.codebuddy-plugin/marketplace.json`（CodeBuddy）
 - **技能校验门禁**：description 40-500 字且必须包含 "Use when..." 触发句式；推荐 section: Overview / When to Use / Common Rationalizations / Red Flags / Verification
-- **跨技能引用**：按名引用（不用路径），路径引用过不了 isolation 门
+- **跨技能引用**：按名引用（不用路径或 `/slash` 命令），路径引用过不了 isolation 门，slash 命令过不了 portability 门
+- **解释器调用**：技能 prose 写 `python3`，不要裸 `python <path>`（portability 门拒绝）；Windows 回退说明写进技能 Gotchas
 - **when_to_use 用半角逗号**：校验器按 `,` 切分触发词，改成全角会把整串解析成一个关键词，触发区分度门失效
 - **目录不留空**：技能目录下只在有文件时创建子目录
 - **技能不内嵌 agents/**：harness 通过带元信息（skills/mcps/tools）的专门工具加载子代理，技能内嵌 `agents/` 不会被加载；子代理是厂商扩展，用法看各厂商文档。persona brief 集中存放仓库根 `agents/`（见 `docs/agents.md`），技能运行时不依赖它们

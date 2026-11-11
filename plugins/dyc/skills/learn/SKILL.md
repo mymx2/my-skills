@@ -20,6 +20,8 @@ Learn runs a six-phase research workflow: collect primary sources, digest them i
 - Output: research notes, outline, publish-ready draft, or canonical reference, matching the chosen mode.
 - Authorization: research and drafting only. No publishing, no external posting, no code changes without current-turn approval.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Multi-source research that produces a new structured output (article, reference, notes set).
@@ -31,8 +33,8 @@ Learn runs a six-phase research workflow: collect primary sources, digest them i
 
 Check whether the `read` and `write` skills are available in the current registered-skills list. Warn if missing, do not block:
 
-- `/read` missing -- Phase 1 fetch falls back to native `WebFetch` / `curl`; coverage on paywalled, JS-heavy, and Chinese-platform pages degrades.
-- `/write` missing -- Phase 5 AI-pattern stripping falls back to manual scan. Phases 1-4 are unaffected.
+- `read` skill missing -- Phase 1 fetch falls back to native `WebFetch` / `curl`; coverage on paywalled, JS-heavy, and Chinese-platform pages degrades.
+- `write` skill missing -- Phase 5 AI-pattern stripping falls back to manual scan. Phases 1-4 are unaffected.
 
 ## Choose Mode
 
@@ -79,7 +81,7 @@ Collect papers, official blogs, builder posts, and canonical repos.
 Three ordered steps per source:
 
 1. **Discover** -- use an installed search plugin or MCP to map the landscape, then deep-search the 2-3 most promising sub-topics. No such tool: use the environment's native web search. Output is a URL list; do not fetch content here.
-2. **Fetch** -- every URL goes through `/read` when available; fall back per Pre-check when it is not.
+2. **Fetch** -- every URL goes through the `read` skill when available; fall back per Pre-check when it is not.
 3. **File** -- ask `read` to save fetched content to disk and return the saved path; if `read` does not support a caller-specified directory, use its default location and move the files afterwards. Move or index saved files into sub-topic directories after fetch returns. Move, don't refetch.
 
 Target: 5-10 sources for a blog post, 15-20 for a deep technical survey.
@@ -100,7 +102,7 @@ Work through the outline section by section. A section that is hard to write mea
 
 ## Phase 5: Refine
 
-Edits only: cut redundancy without changing meaning or voice, flag broken argument flow, and mark gaps (concepts used before they are explained, claims needing sources). Do not draft new sections from scratch. Then strip AI patterns: invoke `/write` when installed, otherwise scan manually for filler, binary contrasts, and dramatic fragmentation.
+Edits only: cut redundancy without changing meaning or voice, flag broken argument flow, and mark gaps (concepts used before they are explained, claims needing sources). Do not draft new sections from scratch. Then strip AI patterns: invoke the `write` skill when installed, otherwise scan manually for filler, binary contrasts, and dramatic fragmentation.
 
 ## Phase 6: Self-review and Publish Readiness
 
@@ -130,7 +132,7 @@ When it reads clean from start to finish, the draft is ready for the user to pub
 - Starting Phase 4 on an outline section that has no Phase 1 source behind it
 - Silently picking one side when two sources contradict on a factual claim
 - Padding the outline with generic wisdom any expert in the field would say
-- Fetching with native tools or `curl` while `/read` is installed
+- Fetching with native tools or `curl` while the `read` skill is installed
 - Pasting raw conversation history into the final artifact instead of distilled notes
 
 ## Verification

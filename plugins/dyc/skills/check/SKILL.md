@@ -20,6 +20,8 @@ check is the last gate between code and users. It reads diffs, PRs, issues, rele
 - Output: concise findings first, then verification and shipped-state summary when applicable.
 - Authorization: read-only intent may inspect the worktree and remote state but may not edit files, apply autofixes, commit, push, publish, comment, close, merge, or change branches. Each write or public action needs current-turn authorization, except when the user explicitly authorizes a named batch that contains it.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Code review, PR review, issue triage, release readiness, project audit, or document proofreading requests
@@ -210,6 +212,7 @@ In a dirty or multi-agent checkout, a passing local run is not proof: unrelated 
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | Public reply went to the wrong thread, or read like a report | Follow the `public-reply` reference — the single source for public reply rules                                       |
 | Deployed without provider runtime or env checks              | Follow the project's public deployment docs and compare provider config with local required env and runtime settings |
+| `python3` missing on a Windows host                          | Use `python` when `python3` is absent; run `.sh` scripts with `bash` (Git Bash on Windows), not the system shell.    |
 
 ## Sign-off
 

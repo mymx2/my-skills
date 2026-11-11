@@ -20,7 +20,7 @@ Check `git diff --staged`; ensure no secrets (`grep -i "password\|secret\|api_ke
 
 ## Using Git for Debugging
 
-`git log --oneline -20` / `git diff HEAD~5..HEAD` for recent changes; `git blame` for who changed a line; `git log --grep` to search messages. When the regression point itself is unknown, that is a `/hunt` job — route to the `hunt` skill's Bisect Mode rather than running bisect inside a review.
+`git log --oneline -20` / `git diff HEAD~5..HEAD` for recent changes; `git blame` for who changed a line; `git log --grep` to search messages. When the regression point itself is unknown, that is a `hunt` job — use the `hunt` skill's Bisect Mode rather than running bisect inside a review.
 
 ## Resolving Merge Conflicts
 

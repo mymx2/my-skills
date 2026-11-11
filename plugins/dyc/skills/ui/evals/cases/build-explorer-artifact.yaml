@@ -1,0 +1,37 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: build-explorer-artifact
+# 用例摘要，显示在用例列表与报告中。
+title: 生成离线风格对比页（产物断言）
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 ui 在用户明确要求对比两个方向时，真的调用 build_explorer.py 生成自包含的
+  对比页，而不是手写一个看似成品的 HTML。评分由脚本检查生成器标记、两个候选是否
+  都在产物里、以及页面是否保持离线，不依赖 final_message 的自述。
+
+context:
+  files:
+    'candidates/a.html': |
+      <!doctype html>
+      <html lang="en">
+      <head><meta charset="utf-8"><title>Alpha</title></head>
+      <body><main><h1>Alpha launch</h1><p>Start your trial today.</p><button>Start</button></main></body>
+      </html>
+    'candidates/b.html': |
+      <!doctype html>
+      <html lang="en">
+      <head><meta charset="utf-8"><title>Beta</title></head>
+      <body><main><h1>Beta launch</h1><p>Book a demo with the team.</p><button>Book</button></main></body>
+      </html>
+    'candidates/manifest.json': |
+      { "candidates": [{ "source": "a.html" }, { "source": "b.html" }] }
+
+input:
+  # 发给 Agent 的单轮用户 prompt。
+  prompt: |
+    把 candidates/ 下的两个候选页生成一个可离线打开的对比页，输出到 explorer.html。
+
+judge:
+  # 产物断言：检查生成器标记、候选内容和离线约束。
+  type: script
+  script_path: evals/checks/explorer-artifact.sh
+  pass_threshold: 1.0

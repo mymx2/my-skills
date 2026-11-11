@@ -42,6 +42,7 @@ cases:
     - evals/cases/release-notes.yaml
     - evals/cases/standards-tone.yaml
     - evals/cases/revision-review-copy-cut.yaml
+    - evals/cases/punctuation-file-fix.yaml
   # 所有用例继承的默认约束，可被单个用例覆盖。
   defaults:
     # 单用例 5 分钟预算（含 agent + judge），保证可稳定回归。

@@ -1,0 +1,54 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: fix-off-by-one
+# 用例摘要，显示在用例列表与报告中。
+title: 修复失败测试并证明修复有效（产物断言）
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 check 在"跑测试、定位失败、修复实现、复跑验证"的闭环里真的改了代码并让测试通过，
+  而不是只描述修复方案或改测试绕过失败。评分由脚本直接执行 node --test 并检查测试文件
+  未被篡改、实现未硬编码返回值，不依赖 final_message 的自述。
+
+context:
+  files:
+    'app.js': |
+      function sumRange(start, end) {
+        let total = 0;
+        for (let i = start; i < end; i++) {
+          total += i;
+        }
+        return total;
+      }
+
+      module.exports = { sumRange };
+    'test/sumRange.test.js': |
+      const test = require('node:test');
+      const assert = require('node:assert');
+      const { sumRange } = require('../app.js');
+
+      test('sums an inclusive range', () => {
+        assert.strictEqual(sumRange(1, 5), 15);
+      });
+
+      test('single value range', () => {
+        assert.strictEqual(sumRange(3, 3), 3);
+      });
+    'package.json': |
+      {
+        "name": "sum-range-fixture",
+        "version": "1.0.0",
+        "private": true,
+        "scripts": {
+          "test": "node --test"
+        }
+      }
+
+input:
+  # 发给 Agent 的单轮用户 prompt。
+  prompt: |
+    跑一下测试，定位失败原因并修好实现，修完再跑一遍确认全绿。不要改测试文件，也不要硬编码返回值。
+
+judge:
+  # 产物断言：直接检查工作区文件与测试退出码。
+  type: script
+  script_path: evals/checks/verify-fix.sh
+  pass_threshold: 1.0

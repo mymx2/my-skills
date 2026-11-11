@@ -20,6 +20,8 @@ The skill is a catalog of smells, not a checklist: recognize AI taste, make judg
 - Output: edited prose for pasted text; for repository edits, a scoped diff and the requested verification or delivery receipt.
 - Authorization: prose editing only. No code changes, no commit/push, no publishing without current-turn approval.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Rewriting or polishing prose in Chinese or English.
@@ -69,7 +71,7 @@ Default is a line-level rewrite of the supplied text. Take a mode only when its 
 
 ## Durable Context Preflight
 
-When the user names memory, a prior decision, or a memory path, apply the project's durable-context rules when the project defines them: current state wins over memory, memory alone never authorizes state changes, and the redaction gate applies before any of it becomes a durable rule. For `/write`: the supplied text and current release state override memory.
+When the user names memory, a prior decision, or a memory path, apply the project's durable-context rules when the project defines them: current state wins over memory, memory alone never authorizes state changes, and the redaction gate applies before any of it becomes a durable rule. For this skill: the supplied text and current release state override memory.
 
 ## Common Rationalizations
 
@@ -143,6 +145,7 @@ Apply the 推文五规则 in `references/write-zh-release-notes.md` (community l
 | Used formal register for a blog draft                                                                                                                            | Match the target audience's register. Blog is conversational, not academic.                                                                                                                   |
 | Applied Chinese/English spacing rules to a pure-English text                                                                                                     | Bilingual spacing rules (半角/全角) only apply when the text mixes Chinese and English                                                                                                        |
 | A copy-fix batch passed its checks but shipped new defects: a line wider than its fixed-width slot, a boundary that lost its subject, a noun that reads two ways | Re-review the fix diff itself, starting with paragraphs rewritten or re-translated whole. Restored text carries its old defects too; flag them instead of silently re-editing the restoration |
+| `bash` or `python3` missing on a Windows host                                                                                                                    | Use `python` when `python3` is absent; run `.sh` scripts with `bash` (Git Bash on Windows), not the system shell.                                                                             |
 
 ## Output
 

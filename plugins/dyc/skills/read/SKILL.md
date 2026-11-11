@@ -19,6 +19,8 @@ Read turns a URL or local PDF into grounded content: summary by default, clean M
 - Evidence: original URL or file path, fetch tier, extracted text or metadata, and warning signals from the fetched content.
 - Authorization: fetch and summarize only. File saves require explicit request; proxy fallbacks only for public, non-sensitive URLs.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Any URL or PDF to fetch, read, summarize, convert, or save.
@@ -87,12 +89,12 @@ When answering a summary or analysis request, include the source URL and a short
 **Save to the user-specified directory, or to a session temp directory when no directory was specified**, with YAML frontmatter when any of these are true:
 
 - User explicitly asks: "save", "download", "保存", "下载", "keep this"
-- Called from within `/learn` (Phase 1 expects a file path to organize)
+- Called from within the `learn` skill (Phase 1 expects a file path to organize)
 - User says "save" or "保存" after seeing the output (use conversation content, do not re-fetch)
 
 When saving:
 
-- Prefer the directory named by the user or by `/learn`. If none is provided, create a per-session temp directory and report its full path.
+- Prefer the directory named by the user or by the `learn` skill. If none is provided, create a per-session temp directory and report its full path.
 - If the file already exists, append `-1`, `-2`, etc. Never overwrite without confirmation.
 - Tell the user the saved path.
 
@@ -145,4 +147,5 @@ Activate when: "extract content", "reformat this document", or the user hands ov
 | Fetched a paywalled article and returned a login page as Markdown | If the fetched content is a login, paywall, or consent shell rather than the article body, stop and warn the user. Do not save the shell.                                    |
 | Local extractor returned a few lines of menu junk                 | Install the dependency the script stderr names.                                                                                                                              |
 | Default fetch failed and the page is clearly public               | Offer the fallback once; after the user opts in, re-run with `--use-proxy` for defuddle.md / r.jina.ai. Only for public, non-sensitive URLs. A failure alone is not consent. |
-| Local fallback tools returned JSON                                | Extract the Markdown-bearing field. Raw JSON is not a valid final output for `/read`.                                                                                        |
+| Local fallback tools returned JSON                                | Extract the Markdown-bearing field. Raw JSON is not a valid final output for this skill.                                                                                     |
+| `python3` missing on a Windows host                               | Use `python` when `python3` is absent; run `.sh` scripts with `bash` (Git Bash on Windows), not the system shell.                                                            |

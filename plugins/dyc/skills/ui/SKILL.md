@@ -22,6 +22,8 @@ UI builds distinctive, production-grade interfaces. Every visual decision is gro
 
 **Document & print typography** (report, slide deck, resume, long-form or print-oriented page, paged PDF) routes to a dedicated document design system / 排版 DSL with fixed constraints and templates; let that system draft the detailed plan instead of hand-rolling an over-designed document layout here. Screen 排版 (app surfaces, components, web pages) stays in this skill. When the user names such a system themselves, follow its conventions for that deliverable.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Building pages, components, or visual interfaces with production-grade quality.
@@ -33,7 +35,7 @@ UI builds distinctive, production-grade interfaces. Every visual decision is gro
 
 ## Durable Context Preflight
 
-When the user names memory, a prior decision, or a memory path, apply the project's durable-context rules when the project defines them. `/ui` specialization: current screenshots and rendered output override memory. Reuse durable visual preferences and mature interaction patterns, but still name the current visual problem from the screenshot or source before changing code.
+When the user names memory, a prior decision, or a memory path, apply the project's durable-context rules when the project defines them. This skill's specialization: current screenshots and rendered output override memory. Reuse durable visual preferences and mature interaction patterns, but still name the current visual problem from the screenshot or source before changing code.
 
 ## Reference Library
 
@@ -116,6 +118,7 @@ The light-mode surface-hierarchy rule in `references/design-reference.md` (adjac
 | English looked fine, localized text overflowed                                    | Test long words and localized strings before handoff, especially inside buttons, tabs, nav, and compact cards.                                                                                      |
 | Relied on `…` truncation to fit text in a fixed-width slot                        | Guarantee fit instead: compact the format, cap to whole segments, or hard-trim with no glyph. Metric and label footers must never tail-truncate into an ellipsis.                                   |
 | One extra word pushed a line into a wrap; the last line held a single orphan word | Inspect the container and forced breaks first; tighten repetition without losing meaning, never shrink type for a widow. Sweep sibling blocks for the same layout cause, not every short last line. |
+| `python3` missing on a Windows host                                               | Use `python` when `python3` is absent; run `.sh` scripts with `bash` (Git Bash on Windows), not the system shell.                                                                                   |
 | Five text styles inside one small card                                            | One text style per role inside a card, hierarchy by order; more than three distinct text styles in a small block is the smell.                                                                      |
 
 ## Output: Aesthetic Review

@@ -19,7 +19,7 @@ Candidates must share content, primary action, and audience; vary composition, i
 ## Command
 
 ```text
-python <skill-base-dir>/scripts/build_explorer.py <dir-or-files> --output <path>.html
+python3 <skill-base-dir>/scripts/build_explorer.py <dir-or-files> --output <path>.html
 ```
 
 The output defaults to `style-explorer.html` beside the input. It refuses to overwrite without `--force` and refuses to write inside the skill directory. Run `--help` for the full option list; a failing command prints the reason and a `--force` hint to stderr.

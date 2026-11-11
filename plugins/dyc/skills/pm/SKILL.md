@@ -20,6 +20,8 @@ when_to_use: 'PRD, 需求文档, 用户故事, 验收标准, 需求排序, backl
 - Output: deliverables in the format defined by the corresponding reference, with assumptions and confidence labels inline.
 - Authorization: drafting and structuring only. Do not commit, push, or modify project code unless the current turn explicitly asks to.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - 撰写 PRD、功能规格、需求文档并自检（评审他人 PRD 走 check）

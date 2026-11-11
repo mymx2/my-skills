@@ -26,6 +26,8 @@ Hunt enforces root-cause identification before any fix is applied: state a falsi
 
 Name a specific file, function, line, or condition. "A state management issue" is not testable; "stale cache in `useUser` at `src/hooks/user.ts:42` because the dependency array is missing `userId`" is. Probes are chosen to kill or confirm the hypothesis, never open-ended exploration. A red-capable repro loop (failing test, diagnostic script, captured trace) is evidence gathering, not a fix; build it before hypothesizing. Do not write production changes until the root-cause sentence stands.
 
+**Output language:** Follow the user's current language or explicit language request. Use applicable project and global defaults only when the request does not establish a language.
+
 ## When to Use
 
 - Errors, crashes, regressions, failing tests, or broken behavior that need diagnosis.

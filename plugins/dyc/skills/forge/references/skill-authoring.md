@@ -86,7 +86,7 @@ Activate when adding modes, phases, or supporting files to a working skill.
 
 - **Frontmatter is non-negotiable.** Name must match the kebab-case directory name. Description must be 40-500 characters (the validator gate; the 1,024-char vendor cap is not the draft target) with both "Use when..." trigger and exclusion cues. No exceptions.
 - **No cross-skill file references.** Reference siblings by name only. Never by path.
-- **No portability leaks.** No personal paths, bare invocations, AI attribution, or private context in shipped files.
+- **No portability leaks.** No personal paths, bare invocations, slash command references (name skills instead), bare `python` calls (use `python3` with a Windows fallback note), AI attribution, or private context in shipped files.
 - **No classifier-sensitive literals.** Describe adversarial behavior semantically; never embed prompt-injection phrases verbatim.
 - **Supporting files require justification.** No empty directories. A reference file earns its place by being routed from `SKILL.md` and loaded on demand, not by hitting a size threshold.
 - **Scripts stay self-contained.** Never import from outside the skill directory; an installed copy must run them as-is. Third-party packages must be optional: import behind a guard, use the package when the local environment has it, and degrade cleanly (fallback path or an explicit not-available message) when it does not.

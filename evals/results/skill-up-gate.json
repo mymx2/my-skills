@@ -2,7 +2,7 @@
   "locked": "2026-11-11",
   "engine": "codebuddy",
   "judge_model": "openai/kimi-k3-1",
-  "notes": "Approved skill-up coverage state. Seeded from skill-up-2026-11-01.json; expanded 2026-11-10 with hunt/forge/chrome/health/repowiki runs (skill-up-2026-11-10.json, 4 iterations per case). chrome was re-run on 2026-11-10 after removing a brittle name-repetition precheck, strengthening both case judges, and distilling SKILL.md/references: 4/4 on both cases (a 2026-11-11 without-skill control also passed, so these are regression probes, not uplift evidence). repowiki was re-run unchanged (no case or skill edit) to test the earlier 300s ERROR: 4/4 with 92-170s per case, confirming engine tail latency rather than case weight. 2026-11-11: every enabled case now has gate coverage; check/write/think/ui/forge/health assertions moved from prompt-echo tokens to contract checks or agent_judge (skill-up-2026-11-11.json); check/incident-replay improved to 4/4; read/convert and read/deepseek were re-run for PR evidence at 3/4 each (0.75 PASS); learn/research-webassembly stays enabled but excluded (fetch not exercised). pm/prd-quality's 2026-11-11 trials hit the skill-up single-quote transport bug (3/4 ERROR), so its 2026-11-01 4/4 stands; pm coverage comes from prioritization/metrics-review. CI compares new results against this file at the PR merge-base, never against the working-tree copy. Update only after review: removed cases need an excluded reason; engine/judge re-lock must be a dedicated PR.",
+  "notes": "Approved skill-up coverage state. Seeded from skill-up-2026-11-01.json; expanded 2026-11-10 with hunt/forge/chrome/health/repowiki runs (skill-up-2026-11-10.json, 4 iterations per case). chrome was re-run on 2026-11-10 after removing a brittle name-repetition precheck, strengthening both case judges, and distilling SKILL.md/references: 4/4 on both cases (a 2026-11-11 without-skill control also passed, so these are regression probes, not uplift evidence). repowiki was re-run unchanged (no case or skill edit) to test the earlier 300s ERROR: 4/4 with 92-170s per case, confirming engine tail latency rather than case weight. 2026-11-11: every enabled case now has gate coverage; check/write/think/ui/forge/health assertions moved from prompt-echo tokens to contract checks or agent_judge (skill-up-2026-11-11.json); check/incident-replay improved to 4/4; read/convert and read/deepseek were re-run for PR evidence at 3/4 each (0.75 PASS); learn/research-webassembly stays enabled but excluded (fetch not exercised). pm/prd-quality's 2026-11-11 trials hit the skill-up single-quote transport bug (3/4 ERROR), so its 2026-11-01 4/4 stands; pm coverage comes from prioritization/metrics-review. CI compares new results against this file at the PR merge-base, never against the working-tree copy. Update only after review: removed cases need an excluded reason; engine/judge re-lock must be a dedicated PR. 2026-11-11 health design-lane fusion: the self-iterating-system methodology was absorbed into health (no new skill); added design-self-iterating-system + diagnose-stagnant-system cases (skill-up-2026-11-11-health-design.json) and re-confirmed the audit lane. cbc resolves skills from the global install, so ~/.agents/skills/health was synced to the fused repo version before the run (old version backed up); the design case uses an explicit-invocation prompt because behavior eval assumes the skill is selected (routing is tested at Tier 2). 2026-11-11 generalization pass: added product-assertion cases (check/fix-off-by-one, write/punctuation-file-fix, ui/build-explorer-artifact) that assert workspace artifacts instead of the final message; all eleven touched skills were re-run once against the same engine/judge. pm/prioritization hit the known single-quote transport ERROR again, so its earlier 4/4 stands; the other pm cases passed. Excluded cases were not re-run.",
   "cases": [
     {
       "skill": "check",
@@ -213,6 +213,22 @@
       "result": "PASS"
     },
     {
+      "skill": "health",
+      "case": "design-self-iterating-system",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "health",
+      "case": "diagnose-stagnant-system",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
       "skill": "chrome",
       "case": "diagnose-mcp-connectivity",
       "passed": 4,
@@ -242,6 +258,30 @@
       "passed": 4,
       "total": 4,
       "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "fix-off-by-one",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "build-explorer-artifact",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "punctuation-file-fix",
+      "passed": 1,
+      "total": 1,
+      "pass_rate": 1.0,
       "result": "PASS"
     }
   ],

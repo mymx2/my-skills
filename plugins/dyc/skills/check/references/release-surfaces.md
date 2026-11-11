@@ -1,6 +1,6 @@
 # Release Surface Review Methods
 
-Loaded on demand from `/check` when a diff or release question touches one of these surfaces. The fill-in template shapes live in the `project-context` reference; this file owns the review method.
+Loaded on demand from the `check` skill when a diff or release question touches one of these surfaces. The fill-in template shapes live in the `project-context` reference; this file owns the review method.
 
 ## CLI Command Surface
 
