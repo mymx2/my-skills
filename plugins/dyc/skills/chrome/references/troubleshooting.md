@@ -4,7 +4,7 @@ Load when `list_pages`, `new_page`, or `navigate_page` fails, or the server will
 
 ## 1. Find and read the configuration
 
-Locate the MCP configuration in the user's workspace: `.mcp.json`, `gemini-extension.json`, `.claude/settings.json`, `.vscode/launch.json`, or `.gemini/settings.json`. For Qoder, use its MCP settings panel or the configuration file it references. Read it for incorrect arguments or flags, missing environment variables, and `--autoConnect` used in incompatible environments. Ask the user for the configuration only when none of these files exist.
+Locate the MCP configuration in the user's workspace: `.mcp.json` or `~/.claude.json` (Claude Code), `.vscode/mcp.json` (VS Code), `~/.gemini/settings.json` or `gemini-extension.json` (Gemini CLI), `~/.codex/config.toml` under `[mcp_servers]` (Codex), `~/.codebuddy/mcp.json` (CodeBuddy). For Qoder, use its MCP settings panel or the configuration file it references. Read it for incorrect arguments or flags, missing environment variables, and `--autoConnect` used in incompatible environments. Ask the user for the configuration only when none of these files exist.
 
 ## 2. Triage common errors by symptom
 
@@ -17,9 +17,9 @@ Locate the MCP configuration in the user's workspace: `.mcp.json`, `gemini-exten
 
 **Server starts but creates a new empty profile / `list_pages` is empty** — check for flag typos first (`--autoBronnect` instead of `--autoConnect`), then verify the arguments match the expected flags exactly.
 
-**Only ~9 tools available** (`list_pages`, `get_console_message`, `lighthouse_audit`, `take_heapsnapshot`, little else) — the MCP client is enforcing read-only mode. Every tool is annotated `readOnlyHint`; write tools (`emulate`, `click`, `navigate_page`) get filtered out. The user must disable read-only mode in their client (e.g. exit Plan Mode) or loosen tool safety settings. Also check `--slim`, which enables only navigation and screenshot tools by design.
+**Write tools missing from the tool list** — the MCP client is enforcing read-only mode. Every tool is annotated `readOnlyHint`; write tools (`emulate`, `click`, `navigate_page`) get filtered out. The user must disable read-only mode in their client (e.g. exit Plan Mode) or loosen tool safety settings. Also check `--slim`, which enables only navigation and screenshot tools by design.
 
-**Extension tools missing or extensions fail to load** — confirm `--categoryExtensions` is in the server configuration, and that the server launches Chrome itself: older Chrome versions cannot load extensions when connecting to an existing instance (`--autoConnect`, `--browserUrl`). The exact version threshold moves with upstream releases; check the upstream docs before citing a number.
+**Extension tools missing or extensions fail to load** — confirm `--categoryExtensions` is in the server configuration, and that the server launches Chrome itself: older Chrome versions cannot load extensions when connecting to an existing instance (`--autoConnect`, `--browserUrl`).
 
 **Other common errors** — `Target closed`; "Tool not found" (check `--slim`); `ProtocolError: Network.enable timed out`; `The socket connection was closed unexpectedly`; `Error [ERR_MODULE_NOT_FOUND]`; sandboxing or host validation errors.
 
@@ -34,9 +34,7 @@ Based on the exact error and the user's environment (OS, MCP client):
 - Pass `--browserUrl=http://127.0.0.1:9222` instead of `--autoConnect` in sandboxed environments.
 - Enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`) and accept the connection prompt; ask the user to verify it when using `--autoConnect`.
 - Add `--logFile <absolute_path>` to capture debug logs.
-- Increase `startup_timeout_ms` (e.g. to 20000) for slow environments.
-
-If unsure of the user's configuration, ask them to paste their current MCP server JSON.
+- Raise the client's MCP startup timeout for slow environments (Claude Code: `MCP_TIMEOUT` in milliseconds; other clients have their own key and units).
 
 ## 5. Run diagnostics
 

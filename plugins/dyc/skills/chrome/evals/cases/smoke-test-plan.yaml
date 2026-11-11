@@ -14,18 +14,21 @@ input:
     登录 → 检查左侧菜单项都在 → 每个关键页截图存档。
     用 chrome-devtools-mcp 来做，说明每一步具体用哪个工具。
 
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - 'chrome-devtools-mcp'
+# 注（2026-11-10）：原 must_contain 'chrome-devtools-mcp' 预检已移除——它要求响应
+# 重复产品名，与方案质量无关（实测在 4 轮抽样中误杀 1 轮工具名齐全但未复述产品名
+# 的优秀方案）。rule_based judge 本身零成本，无需预检过滤；工具名断言才是本例的判别点。
 
 judge:
   # 评分策略：rule_based | agent_judge | script。
   type: rule_based
   success:
     # new_page 与 navigate_page 都是合法的首步工具选择，用 any 兼容；
-    # take_screenshot 是截图存档的唯一工具，必须出现。
+    # 检查菜单项必须读页面结构：take_snapshot（可访问性树）或 evaluate_script。
+    # 注（2026-11-11）：有/无技能对照均通过——本组断言是回归探针，不证明技能增益。
     - output_contains:
         any: ['new_page', 'navigate_page']
+    - output_contains:
+        any: ['take_snapshot', 'evaluate_script']
+    # take_screenshot 是截图存档的唯一工具，必须出现。
     - output_contains:
         all: ['take_screenshot']

@@ -14,14 +14,18 @@ input:
     我的 chrome-devtools-mcp 服务器一直连不上，
     浏览器自动化任务全部超时，帮我排查一下可能的原因和步骤。
 
-# 零成本预检；不通过则跳过 judge。
-expect:
-  must_contain:
-    - 'chrome-devtools-mcp'
+# 注（2026-11-10）：原 expect.must_contain 'chrome-devtools-mcp' 已移除——prompt 本身
+# 就含产品名，预检与 judge 重复断言同一字符串，只证明复述。改为两组具体线索：
+# 根因线索（autoConnect/browserUrl/远程调试/残留端口文件/日志）与验证动作
+# （list_pages/take_snapshot/导航/--help），泛泛“检查网络、重启服务”无法通过。
+# 注（2026-11-11）：有/无技能对照均通过；本用例是回归探针，不证明技能增益。
 
 judge:
   # 评分策略：rule_based | agent_judge | script。
   type: rule_based
   success:
     - output_contains:
-        all: ['chrome-devtools-mcp']
+        any:
+          ['--autoConnect', '--browserUrl', 'chrome://inspect', 'DevToolsActivePort', '--logFile']
+    - output_contains:
+        any: ['list_pages', 'take_snapshot', 'navigate_page', 'new_page', '--help']
