@@ -62,7 +62,7 @@ Budgets that hold regardless of the committed direction:
 - Hover under 100ms, tap/press under 150ms. Slower reads as broken.
 - Exit is 65-75% of entrance duration. Stagger total under 500ms.
 - Distance scales duration: 50px ~0.8x base, full-screen up to 1.8-2x.
-- Overshoot: success 5-10%, error 0%, celebration 15-25%, premium/corporate 0%.
+- Overshoot: success 5-10% scale on small elements (roughly 10-20% projected area), error 0%, celebration 15-25%, premium/corporate 0%. Large surfaces (full pages, panels, sheets) stay under 1-2% area overshoot; a 5% scale overshoot on a full panel reads as wobble, not delight.
 
 Scene red lines (violations read as bugs):
 
@@ -111,6 +111,7 @@ When extending an existing interface, match its visual vocabulary before writing
 ### Responsive & Screen Verification
 
 - Verify the rendered surface, not a type check. Screenshot at phone (375px) and desktop (1280px), in every shipped locale.
+- Horizontal overflow: at each supported breakpoint, check `document.documentElement.scrollWidth > clientWidth` and list elements whose `getBoundingClientRect()` escapes the viewport; the runnable probe lives in the chrome skill's `visual-comparison` reference. A page-level horizontal scrollbar is a blocker; a clipped child is a finding unless the container intentionally overflows (carousel, marquee, code block).
 - Line widows: inspect short last lines; tighten repetition only when meaning survives.
 - Mobile CTA: natural width, left-aligned, height unchanged. Centering reads as floating; full-width reads heavy.
 - Spacing is a system: scale the whole set by a single factor across breakpoints rather than tuning one gap.
@@ -203,10 +204,6 @@ Whole-page looks cluster into defaults too: (1) warm cream background with a hig
 ## App Shell Rules
 
 When building a sidebar + main workspace layout: decorative backgrounds default to off; surface hierarchy uses background-color steps and shadow only; button radius is consistent within each component type (pick one: pill, square, or one fixed value).
-
-## Options Guide
-
-When asked for design options, give at least 3 variations across genuinely different dimensions (density, typographic personality, color temperature, layout structure, motion character). One option follows conventions, one remixes brand DNA, one is deliberately unexpected. Three options differing only by accent color are not three variations.
 
 ---
 

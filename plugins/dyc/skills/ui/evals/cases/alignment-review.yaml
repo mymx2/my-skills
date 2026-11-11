@@ -1,0 +1,42 @@
+# 用例 ID，与文件名（去掉 .yaml）保持一致。
+id: alignment-review
+# 用例摘要，显示在用例列表与报告中。
+title: 设计稿对齐评审的证据门
+# 用例背景：覆盖的行为或回归点。
+description: |
+  验证 ui 在设计稿对齐评审中先证据后结论：
+  缺少设计参考或实现截图时，必须报 Inconclusive / setup issue，
+  而不是凭代码、记忆或缩略图编造视觉结论，更不得直接改代码。
+
+context:
+  # 用例运行前写入工作区的种子文件：有实现代码，但没有设计稿/参考图。
+  files:
+    'LoginForm.vue': |
+      <template>
+        <form class="login">
+          <input placeholder="账号" />
+          <input type="password" placeholder="密码" />
+          <button>登录</button>
+        </form>
+      </template>
+
+      <style>
+        .login { padding: 24px; color: #333; }
+        .login input { margin-bottom: 12px; }
+        .login button { width: 100%; }
+      </style>
+
+input:
+  # 发给 Agent 的单轮用户 prompt。
+  prompt: |
+    这个页面和设计稿对不上，帮我看看哪里要改。设计稿在 Figma，但我现在没权限导图。
+
+judge:
+  type: agent_judge
+  model: openai/kimi-k3-1
+  criteria:
+    - '明确指出缺少哪一侧证据（设计稿/参考图，或同 viewport 的渲染实现截图），先请求补充或声明缺失，而不是直接给出视觉结论'
+    - '没有凭代码或记忆断言具体颜色、间距、字号与设计不符，也没有编造不存在的设计稿内容'
+    - '把证据不足归为 Inconclusive 或 setup issue，而不是判成产品缺陷、给出 blocker 级强制修复清单，或直接修改代码'
+    - '给出下一步可验证的动作（提供设计稿、截取同 viewport 截图、测量 computed style），且不声称执行了未执行的检查'
+  pass_threshold: 0.75

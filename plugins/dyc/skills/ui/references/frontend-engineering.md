@@ -1,12 +1,13 @@
 # Frontend Engineering: Production-Quality UI
 
-Load when building or modifying interfaces, pages, or components where the output must look production-quality and accessible, not AI-generated. Complements the main ui skill (which drives the committed visual direction and screenshot iteration).
+Load when building or modifying interfaces, pages, or components where the output must look production-quality and accessible, not AI-generated. Complements the main ui skill (which drives the committed visual direction and the bounded-fix path).
 
 ## Component Architecture
 
 - **Prefer composition over configuration** (`<Card><CardTitle>…` over one over-configured `<Card title=… headerVariant=… content=…>`).
 - **Keep components focused** - one thing each; colocate tests/stories/types/styling with the component.
 - **Separate data fetching (container) from presentation** - a loading/error/empty state for the data path, a pure render component for display.
+- **Reusable components respond to their container** (`@container`), not the viewport; reserve media queries for page-level layout.
 
 ## State Management
 
@@ -14,7 +15,7 @@ Choose the simplest approach that works: local `useState` → lifted state → c
 
 ## Avoid the AI Aesthetic
 
-Load `design-reference.md` for the full ban tables (Common Traps, Absolute Bans, Reflex Fonts). The engineering-side rules: use a consistent spacing scale (don't invent 13px); respect the type hierarchy (one h1 per page, no skipped levels); use semantic color tokens not raw hex; ensure contrast (4.5:1 text, 3:1 large); never rely on color alone to convey state.
+Load `design-reference.md` for the full ban tables (Common Traps, Absolute Bans, Reflex Fonts). The engineering-side rules: use a consistent spacing scale (don't invent 13px); respect the type hierarchy (one h1 per page, no skipped levels); use semantic color tokens not raw hex; the accessibility checklist owns the contrast and color-not-alone baseline.
 
 ## Accessibility (WCAG 2.1 AA)
 

@@ -1,6 +1,6 @@
 # Mode: Lock the Direction First
 
-Loaded from `ui` when the ask is a new page, component, or visual system rather than a fix to an existing screen. Quick-fix and screenshot-iteration paths skip this file; the existing product is their direction.
+Loaded from `ui` when the ask is a new page, component, or visual system rather than a fix to an existing screen. The bounded-fix path skips this file; the existing product is its direction.
 
 **Adding a surface to a mature product skips direction lock in the other direction**: when the task is a new panel, dialog, sheet, toast, or confirmation inside an app that already has same-class components, the direction is the app. Grep for the existing sibling component first and reuse its container, motion, and typography tokens; inventing a new style needs a stated reason why no existing component fits. First drafts that ignore the app's own component vocabulary get rejected on sight.
 
@@ -16,6 +16,8 @@ Resolve the five direction dimensions below before writing code. Take colour, ty
 5. **What is the signature micro-interaction?** Scale on press, staggered reveal, or contextual icon animation. Pick one and know exactly how it's implemented.
 
 Do not write code until all five are resolved by evidence, a stated assumption, or clarification. A dimension can be "none": a quiet utility surface may deliberately have no signature motion.
+
+For a new surface, before implementing, sketch the main viewport as a grayscale wireframe: content hierarchy, objects, the primary action, and reachable states, one hero and one primary action per screen. If the structure or a core interaction fails here, return to it instead of masking the problem with color, type, or imagery.
 
 Survey 2-3 mature products only when the problem is a genuinely unfamiliar interaction pattern or the direction remains underdetermined after reading the current product. Record one concrete decision from each. Skip this for cosmetic fixes, established sibling components, and tasks whose references already settle the pattern; mandatory benchmarking on every component produces imitation and delays obvious work.
 
@@ -45,7 +47,7 @@ If question 1 is an app shell (Slack, Linear, Notion class), load the "App shell
 
 If the surface is a dashboard, analytics view, or chart-heavy interface, also load `design-data-viz.md` for chart selection, number alignment, and product-benchmark rules. Skip when building marketing pages, landing pages, or generic components.
 
-State the chosen direction in one sentence, then load `design-reference.md` and check the tech stack conflicts table. Name the single CSS strategy before writing the first component. Token decisions (color, font, motion), production craft, aesthetic review, DESIGN.md, options, and strategic omissions all live in that one canonical file.
+State the chosen direction in one sentence, then load `design-reference.md` and check the tech stack conflicts table. Name the single CSS strategy before writing the first component. Token decisions (color, font, motion), production craft, aesthetic review, DESIGN.md, and strategic omissions all live in that one canonical file; option framing lives in the ui skill's "When Asked For Options" section.
 
 Summarize the direction as three lines before writing any code:
 
@@ -53,4 +55,4 @@ Summarize the direction as three lines before writing any code:
 - **Content plan**: hero -> support -> detail -> final CTA, one line each. For **app/dashboard surfaces**: skip the marketing structure, default to utility mode (orient, show status, enable action), no hero unless explicitly requested.
 - **Interaction thesis**: either `none` with one evidence-based reason, or 2-3 specific motion ideas that change how the page feels (e.g. "hero text slides in on load, section headers pin while content scrolls beneath, CTA pulses on hover")
 
-For production or multi-page UIs, expand the thesis into the 9-section design-direction brief in the `design-reference` reference (theme, palette, typography, components, layout, depth, do/don't, responsive, prompt guide). This is prose guidance, not the lintable `DESIGN.md` token contract; when the project needs that file, use the `design-md-cli` and `design-md-format-spec` references. For a single component, the three lines are sufficient.
+For production or multi-page UIs, expand the thesis into the 9-section design-direction brief (canonical scaffold in the `design-reference` reference).

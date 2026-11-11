@@ -14,33 +14,65 @@ DESIGN.md 把设计系统写成 agent 可读的契约：YAML token 给出精确�
 
 ## Outcome Contract
 
-- **Outcome**: 一份通过 `lint` 校验（exit 0）的 DESIGN.md，或一次有 JSON 证据的 diff/export 操作。
-- **Done when**: CLI 输出 JSON 中 `summary.errors` 为 0；改动后的 token 值全部来自用户输入或既有 token 引用，没有凭空编造。
+- **Outcome**: Review mode returns findings, a concrete patch, and open design decisions without rewriting the file; Author mode produces a lint-clean DESIGN.md; a diff/export operation produces JSON evidence.
+- **Done when**: Review mode has every finding backed by evidence and a patch, with unresolved conflicts listed as Open Design Decisions; Author mode has `summary.errors` 0 and every token value traceable to the user or an existing token reference.
 - **Evidence**: `lint` / `diff` / `export` 的 JSON 输出与退出码。
-- **Output**: 修改后的 DESIGN.md，加上 lint 结果摘要。
+- **Output**: Review mode returns findings plus patch; Author mode returns the modified DESIGN.md plus the lint summary.
 - **Authorization**: 可以创建和编辑 DESIGN.md、运行 CLI。不要安装全局依赖、不要修改项目构建配置，除非用户明确要求。
 
 ## Mode Picker
 
-| Ask                         | Mode                                  |
-| --------------------------- | ------------------------------------- |
-| 新建或修改 DESIGN.md        | [Create or Edit](#create-or-edit)     |
-| 校验现有文件                | [Validate](#validate)                 |
-| 对比两个版本                | [Compare Versions](#compare-versions) |
-| 导出 token 到 Tailwind/DTCG | [Export Tokens](#export-tokens)       |
+| Ask                                                            | Mode                                  |
+| -------------------------------------------------------------- | ------------------------------------- |
+| 已有 DESIGN.md，要审查/改进（review/audit/check/lint）         | [Review Mode](#review-mode)           |
+| 没有 DESIGN.md，或用户明确要 create/write/generate/update/save | [Create or Edit](#create-or-edit)     |
+| 校验现有文件                                                   | [Validate](#validate)                 |
+| 对比两个版本                                                   | [Compare Versions](#compare-versions) |
+| 导出 token 到 Tailwind/DTCG                                    | [Export Tokens](#export-tokens)       |
+
+**Mode rule:** when the user says review, audit, check, or lint, use Review Mode regardless of file quality. Author mode is only for a missing file or an explicit request to create, write, generate, update, or save the file. Never answer a review request by regenerating the whole file.
+
+## Review Mode
+
+Audit the existing file and return findings plus a concrete patch. Do not replace the file.
+
+1. Check structure: YAML frontmatter parses; the standard token groups exist (`version`, `name`, `description`, `colors`, `typography`, `rounded`, `spacing`, `components`); required sections are present (Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts).
+2. Check token quality: semantic roles rather than raw names; valid `{path.to.token}` references with no orphans; typography entries carry family, size, weight, line height, letter spacing; colors include foreground/background pairs; component entries are token maps, not a list of component names.
+3. Check rationale: prose explains when, why, and how to use tokens and components; vague words without implementation consequences are findings.
+4. Check component guidance: variants and states are explicit (default, hover, focus-visible, active, disabled, loading, selected, error, success, warning, empty); new variants are not invented per page.
+5. Check accessibility contract: contrast expectations, focus-visible rules, color-not-alone, motion/reduced-motion, form and error states.
+6. Check implementation alignment in both directions: defined but not implemented; implemented but undocumented; raw values that should be tokens; component behavior not covered by the contract.
+7. Output findings (severity, evidence, expected, recommended edit, verification) plus a patch block. Unresolved conflicts become **Open Design Decisions**, not invented rules.
+
+### Common weaknesses
+
+- Token names are raw (`blue500`) and never semantic (`primary`, `surface`, `danger`).
+- Typography lists fonts but not hierarchy or use cases.
+- The component section lists components but omits states.
+- Do/Don't rules are vague ("make it clean").
+- The contract and the theme drift apart in either direction.
+
+## Evidence & Confidence
+
+Authoring starts from evidence, not taste: package.json, global styles, CSS variables, Tailwind/theme config, component sources, Storybook stories, screenshots, and existing token files. Label every extracted rule as `confirmed` (authoritative docs or repeated component primitives), `likely` (repeated in product surfaces but undocumented), `tentative` (observed once or ambiguous), or `conflict` (sources disagree). Never silently merge conflicting values: report both sides, the evidence, and a recommendation, and leave the decision to the design owner.
 
 ## Create or Edit
 
-1. 已有 DESIGN.md 就先读，保留用户的 token 命名与 prose 语气；没有则按 `design-md-format-spec` reference 的结构新建。
-2. token 值必须来自用户或既有引用（`{colors.primary}` 形式），禁止编造色值、字号。
-3. prose 节解释设计意图（为什么选这个值、怎么用），不重复 token 值本身。
-4. 完成后必须走 [Validate](#validate)，把 lint JSON 摘要贴给用户。
+1. If the file exists and the user wants a local improvement, use [Review Mode](#review-mode). Author mode is for a missing file or an explicit whole-file request.
+2. Collect evidence first; rules that only exist in code are labeled inferred in prose. Never invent brand policy.
+3. Write standard frontmatter and prose per the [Authoring Rules](#authoring-rules) below and the schema in the `design-md-format-spec` reference.
+4. Run [Validate](#validate) and paste the lint JSON summary.
+
+## Authoring Rules
+
+Token values come from the user or existing token references; never invent colors, sizes, or spacing to fill a quota. Include literal `primary` and `on-primary`; when the product has no brand hue, alias `primary` to the main action color and explain the choice in prose. Component frontmatter is a token map using the official sub-tokens from the `design-md-format-spec` reference; put border, shadow, gap, cursor, and outline details in the markdown `## Components` section. Completeness is judged by lint results and contract coverage, not by a target token count.
 
 ## Validate
 
-1. 运行 `npx @google/design.md lint DESIGN.md`（Windows/PowerShell 上用 `designmd` 别名，机制见 CLI reference 的 Windows 段）。
-2. error 级 findings 必须修完再交付；warning 级逐条判断，不修的在交付说明里列出。
-3. 完整命令与选项表见 `design-md-cli-reference` reference。
+1. 先跑本地确定性结构审计：`python <skill-base-dir>/scripts/audit_design_md.py DESIGN.md --contrast --json`；blocker/major 先修，再看官方 lint。该脚本是严格项目审计，官方 lint 仍是规范权威；脚本只读、纯 stdlib，退出码 1 表示存在 blocker/major。
+2. 运行 `npx @google/design.md lint DESIGN.md`（Windows/PowerShell 上用 `designmd` 别名，机制见 CLI reference 的 Windows 段）。
+3. error 级 findings 必须修完再交付；warning 级逐条判断，不修的在交付说明里列出。
+4. 完整命令与选项表见 `design-md-cli-reference` reference。
 
 ## Compare Versions
 
@@ -56,7 +88,7 @@ DESIGN.md 把设计系统写成 agent 可读的契约：YAML token 给出精确�
 
 ## Hard Rules
 
-- **先 lint 再交付。** 任何创建/编辑以 lint exit 0 为完成标准，没有例外。
+- **Author 模式先 lint 再交付。** 任何创建/编辑以 lint exit 0 为完成标准，没有例外；Review 模式以 findings + patch 交付，不写盘。
 - **token 是规范值，prose 是理由。** 两者冲突时改 prose，不改 token 迎合文字。
 - **不编造设计值。** 颜色、字号、间距要么用户给，要么从既有 token 引用派生。
 - **Windows 用 `designmd`。** 任何平台不确定时都优先 `designmd` 别名，行为完全一致。
@@ -85,3 +117,7 @@ DESIGN.md 把设计系统写成 agent 可读的契约：YAML token 给出精确�
 - 不做没有 DESIGN.md 载体的通用 UI 设计或排版评审。
 - 不替代用户做设计决策（风格、品牌色由用户定，本技能保证其被结构化表达）。
 - 不维护导出产物的手动修改，源头改动后一律重新导出。
+
+---
+
+_Review/Author discipline, authoring rules, and confidence labels adapted from the design-review plugin's design-md-review (review-vs-author rule, token quality bar, source confidence)._

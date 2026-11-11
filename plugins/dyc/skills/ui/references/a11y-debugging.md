@@ -1,12 +1,23 @@
 # Accessibility Debugging on a Live Page
 
-Load when auditing or debugging accessibility on a rendered page with chrome-devtools-mcp tools available: semantic structure, labels, focus flow, tap targets, contrast. Pairs with `accessibility-checklist.md` (the WCAG rule list); this file is the tool-driven audit workflow.
+Load when auditing or debugging accessibility on a rendered page with chrome-devtools-mcp tools available: semantic structure, labels, focus flow, tap targets, contrast. Pairs with the `accessibility-checklist` reference (the WCAG rule list); this file is the tool-driven audit workflow.
 
 ## Core Concepts
 
 **Accessibility tree vs DOM**: visually hiding an element (`opacity: 0`) behaves differently for screen readers than `display: none` or `aria-hidden="true"`. `take_snapshot` returns the accessibility tree — what assistive technologies actually "see" — making it the most reliable source of truth for semantic structure.
 
 **Reading web.dev guidelines**: append `.md.txt` to a web.dev article URL (e.g. `https://web.dev/articles/accessible-tap-targets.md.txt`) to fetch the clean raw Markdown instead of the rendered page.
+
+## Readability machine checks
+
+Before the manual pass, check the rendered first viewport for four mechanical failures. They catch most "looks wrong" reports cheaply. Apply the size rules to body copy only; legal disclaimers, footnotes, captions, and incidental metadata follow the project's own type scale.
+
+- Body copy below 11px at the real viewport.
+- Multi-line body copy with line-height below 1.4 (CJK) or 1.3 (Latin).
+- Content stuck at cumulative opacity below 0.05 in the first viewport (a fade-in that never completed).
+- Text contrast below the thresholds in the `accessibility-checklist` reference.
+
+These are hints, not a substitute for looking at the screenshot; confirm every hit visually before changing code.
 
 ## Audit Workflow
 
@@ -53,8 +64,8 @@ Run the "Global Page Checks" snippet for document-level settings component testi
 **Find Orphaned Form Inputs** — inputs with no `label[for]`, `aria-label`, `aria-labelledby`, or wrapping `<label>`:
 
 ```js
-;() =>
-  Array.from(document.querySelectorAll('input, select, textarea'))
+function () {
+  return Array.from(document.querySelectorAll('input, select, textarea'))
     .filter(i => {
       const hasId = i.id && document.querySelector(`label[for="${i.id}"]`)
       const hasAria = i.getAttribute('aria-label') || i.getAttribute('aria-labelledby')
@@ -66,6 +77,7 @@ Run the "Global Page Checks" snippet for document-level settings component testi
       name: i.name,
       placeholder: i.placeholder,
     }))
+}
 ```
 
 **Measure Tap Target Size** — pass the element's `uid` from the snapshot:
@@ -112,16 +124,18 @@ el => {
 **Global Page Checks**:
 
 ```js
-;() => ({
-  lang: document.documentElement.lang || 'MISSING - Screen readers need this for pronunciation',
-  title: document.title || 'MISSING - Required for context',
-  viewport:
-    document.querySelector('meta[name="viewport"]')?.content ||
-    'MISSING - Check for user-scalable=no (bad practice)',
-  reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'Enabled'
-    : 'Disabled',
-})
+function () {
+  return {
+    lang: document.documentElement.lang || 'MISSING - Screen readers need this for pronunciation',
+    title: document.title || 'MISSING - Required for context',
+    viewport:
+      document.querySelector('meta[name="viewport"]')?.content ||
+      'MISSING - Check for user-scalable=no (bad practice)',
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'Enabled'
+      : 'Disabled',
+  }
+}
 ```
 
 _Workflow and snippets adapted from [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) skills (Apache 2.0)._

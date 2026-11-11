@@ -31,7 +31,7 @@ Never mask what the comparison exists to protect:
 - state indicators under test
 - broken images or missing icons
 
-When in doubt, do not mask. A false positive costs a minute of inspection; a masked regression ships.
+When in doubt, do not mask. A false positive costs a minute of inspection; a masked regression ships. Never widen a threshold or broaden a mask to make a diff disappear; fix the UI or record an approved exception.
 
 ## Reading the Diff
 
@@ -44,7 +44,7 @@ Raw diff ratio is a triage signal, not a verdict:
 | 2–5%       | likely major unless explained by known dynamic content                                                         |
 | >5%        | blocker for regression mode; in conformance mode, check whether content/data mismatch dominates before judging |
 
-Never rule by percentage alone: a 0.3% diff sitting on a destructive CTA or a price outweighs a 6% diff inside a decorative image. Locate the diff region before assigning severity.
+Never rule by percentage alone: locate the diff region, then classify it with the alignment exits below. A 0.3% diff on a destructive CTA outweighs a 6% diff inside a decorative image.
 
 ## Common False Positives (check before reporting)
 
@@ -61,10 +61,51 @@ Never rule by percentage alone: a 0.3% diff sitting on a destructive CTA or a pr
 
 Missing or extra visible element; wrong hierarchy or CTA emphasis; wrong semantic color or status state; layout shift, overflow, clipping, broken wrapping; type scale or line-height mismatch hurting readability; spacing changes that regroup content; wrong asset, icon size, crop, or aspect ratio; a state absent from the capture; responsive layout diverging from design intent.
 
+## Alignment Findings (design reference vs implementation)
+
+When the comparison answers "does this implementation match the approved design", the diff ratio is only the detector. Convert evidence into actionable findings before assigning severity.
+
+### Evidence gate
+
+An alignment verdict needs both sides for the same screen, state, theme, viewport, and content: a source truth (approved DESIGN.md, SCREEN_SPEC.md, Figma frame, prototype, or approved baseline) and a rendered implementation capture. If either side is missing, stale, cropped differently, or captured at another viewport, report a setup issue. The verdict is then `Inconclusive`; `Fail` only when the setup problem itself blocks acceptance. Never write alignment findings from code or memory alone.
+
+Use the existing severity vocabulary (blocker, major, minor, debt, info) and two extra exits: **acceptable-difference** (info; intentional or technically unavoidable, recorded for design sign-off) and **needs-design-decision** (implementation vs contract conflict, or the reference is ambiguous or stale; the full trigger list lives in the check skill's review-quality reference). A high diff ratio caused by fixture/data noise is an evidence issue, not a must-fix.
+
+### Five fidelity surfaces
+
+Every alignment pass inspects all five, even when the user asks for a general verdict:
+
+1. typography: family/fallback, weight, size, line height, wrapping, truncation, hierarchy.
+2. spacing and layout rhythm: container width, alignment, gaps, padding, radii, elevation.
+3. colors and tokens: palette, semantic roles, contrast, state colors, token mapping.
+4. image and asset fidelity: real asset present, crop, scale, ratio, icon style, and CSS/SVG substitutes when the reference requires real imagery.
+5. copy and content: app-specific text, labels, CTAs, state copy, and placeholder or prompt-like text leaking into the UI.
+
+If the full capture cannot make a surface readable, capture or inspect a focused region; if you skip focused inspection, say why. When the same mismatch repeats across screens, fix the shared component or token, not each page.
+
+### Finding shape
+
+```markdown
+### [severity] <screen>: <mismatch>
+
+- Category: layout | spacing | typography | color | asset | component | state | responsive | data | setup
+- Reference / Expected:
+- Observed:
+- Likely cause:
+- Recommended fix:
+- Verification:
+```
+
+A good finding says what visually changed and where the implementer can fix it. A bad finding says "looks off".
+
+## Setup / Evidence Issues
+
+Keep setup problems in a separate section: wrong route, missing auth, stale reference, different viewport, unmasked dynamic data, font not loaded. These are evidence limitations, not design defects, and must not be counted as must-fix.
+
 ## Baseline Policy
 
 Update a baseline only when the visual change is intentional, the design owner or reviewer approved it, the new baseline is generated in the same deterministic environment, and the report states what changed and why. Never regenerate a baseline to make a regression disappear.
 
 ---
 
-_Distilled from the design-review plugin's visual-comparison-guide (modes, masking, thresholds, false positives, baseline policy)._
+_Distilled from the design-review plugin's visual-comparison-guide (modes, masking, thresholds, false positives, baseline policy) and ui-alignment-review (evidence gate, alignment exits, fidelity surfaces)._
