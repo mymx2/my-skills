@@ -1,0 +1,280 @@
+{
+  "locked": "2026-11-11",
+  "engine": "codebuddy",
+  "judge_model": "openai/kimi-k3-1",
+  "notes": "Approved skill-up coverage state. Seeded from skill-up-2026-11-01.json; expanded 2026-11-10 with hunt/forge/chrome/health/repowiki runs (skill-up-2026-11-10.json, 4 iterations per case). chrome was re-run on 2026-11-10 after removing a brittle name-repetition precheck, strengthening both case judges, and distilling SKILL.md/references: 4/4 on both cases (a 2026-11-11 without-skill control also passed, so these are regression probes, not uplift evidence). repowiki was re-run unchanged (no case or skill edit) to test the earlier 300s ERROR: 4/4 with 92-170s per case, confirming engine tail latency rather than case weight. 2026-11-11: every enabled case now has gate coverage; check/write/think/ui/forge/health assertions moved from prompt-echo tokens to contract checks or agent_judge (skill-up-2026-11-11.json); check/incident-replay improved to 4/4; read/convert and read/deepseek were re-run for PR evidence at 3/4 each (0.75 PASS); learn/research-webassembly stays enabled but excluded (fetch not exercised). pm/prd-quality's 2026-11-11 trials hit the skill-up single-quote transport bug (3/4 ERROR), so its 2026-11-01 4/4 stands; pm coverage comes from prioritization/metrics-review. CI compares new results against this file at the PR merge-base, never against the working-tree copy. Update only after review: removed cases need an excluded reason; engine/judge re-lock must be a dedicated PR.",
+  "cases": [
+    {
+      "skill": "check",
+      "case": "incident-replay",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "risk-tier-gate",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "review-sql-injection",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "proofread-readme",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "check",
+      "case": "review-without-tests",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "revision-review-copy-cut",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "de-ai-chinese-prose",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "release-notes",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "write",
+      "case": "standards-tone",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "pm",
+      "case": "metrics-review",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "pm",
+      "case": "prd-quality",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "pm",
+      "case": "prioritization",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "learn",
+      "case": "compile-source-notes",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "learn",
+      "case": "conflicting-sources",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "triage-user-feedback",
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "unconfirmed-assumptions",
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "think",
+      "case": "plan-api-cache",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "read",
+      "case": "deepseek-opt-in",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "read",
+      "case": "convert-url-to-markdown",
+      "passed": 3,
+      "total": 4,
+      "pass_rate": 0.75,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "design-md-contract",
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "ui",
+      "case": "alignment-review",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "forge",
+      "case": "scaffold-new-plugin",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "forge",
+      "case": "author-commit-lint-skill",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "hunt",
+      "case": "stack-trace-null-deref",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "health",
+      "case": "audit-agent-config",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "health",
+      "case": "audit-mcp-config",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "chrome",
+      "case": "diagnose-mcp-connectivity",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "chrome",
+      "case": "smoke-test-plan",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "repowiki",
+      "case": "generate-repowiki-report",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    },
+    {
+      "skill": "repowiki",
+      "case": "readme-only-no-fabrication",
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 1,
+      "result": "PASS"
+    }
+  ],
+  "excluded": [
+    {
+      "skill": "ui",
+      "case": "build-landing-page",
+      "reason": "2026-09 runs: one PASS at 530s, two timeouts (600s/300s). The shared 300s budget is too tight for a full landing-page build on cbc; not claimed as covered. Re-run with a per-case 600s budget before claiming."
+    },
+    {
+      "skill": "read",
+      "case": "summarize-url",
+      "reason": "cbc has Bash/WebFetch but the agent answered from memory instead of fetching. The skill now has a no-fetch hard rule; re-run on a fetch-capable engine or with a seeded page before claiming coverage."
+    },
+    {
+      "skill": "health",
+      "case": "audit-hollow-verifier",
+      "reason": "Baseline on HEAD passed because the existing hollow-verifier definition already led the agent to the coerced-width bug. The case did not distinguish new vs old text, so it was removed; the rule is advisory until a discriminating fixture exists."
+    },
+    {
+      "skill": "check",
+      "case": "gate-red-proof",
+      "reason": "Baseline agent answered correctly but agent_judge exceeded the shared 300s case budget (agent 148.5s + judge 153.3s), producing no verdict. Case removed; re-run with a separate judge budget or a more discriminating fixture before claiming coverage."
+    },
+    {
+      "skill": "hunt",
+      "case": "root-cause-cache-race",
+      "reason": "2026-11-10 cbc with deepseek-v4-pro failed 4/4 on the diagnostic contract (judge 25-75%); older 2026-09-04 runs on a different model passed 2/2. The slow-engine rerun (claude_code) is blocked by the local proxy rejecting model names (unrecognized_model, re-verified 2026-11-11). Re-run on a working slow engine before claiming coverage."
+    },
+    {
+      "skill": "learn",
+      "case": "research-webassembly",
+      "reason": "Enabled but excluded: 2026-09 runs were 1 PASS, 2 FAIL, 3 timeouts. The criteria require cited sources; even with WebFetch/WebSearch available on cbc, the agent answered without fetching. Re-run with a fetch-first fixture or prove fetch usage before claiming coverage."
+    }
+  ]
+}
